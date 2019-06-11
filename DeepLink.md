@@ -3,7 +3,6 @@
 - [What does deep link tracking mean in Emarsys?](#what-does-deep-link-tracking-mean-in-emarsys?)
 - [What is NOT deep linking?](#what-is-not-deep-linking?)
 
-# Deeplink
 ## What is deep linking?
 In the context of mobile apps, deep linking is a term which describes the flow when a user tap a link the mobile application opens instead of the page in browser.
 #### Requirements

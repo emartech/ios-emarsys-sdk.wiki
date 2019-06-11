@@ -11,8 +11,6 @@
     - [trackMessageOpen(info)](#trackmessageopen(info))
     - [statusDelegate](#statusdelegate)
 
-# Migrate from Mobile Engage SDK
-
 This is a guide on how to move from the Mobile Engage SDK to the new Emarsys SDK. This guide only covers the actual migration from the Mobile Engage SDK to the Emarsys SDK, please look at the [README](README.md) for more general details on how to get started with the Emarsys SDK.
 
 ## Project Configuration
