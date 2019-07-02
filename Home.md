@@ -214,7 +214,7 @@ In order to show inApp messages after being paused use the `resume` method
 Emarsys.inApp.resume()
 ```
 #### 4.3 setEventHandler
-In order to get an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
+In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp setEventHandler:<eventHandler: id<EMSEventHandler>>];
@@ -299,7 +299,7 @@ Emarsys.trackCustomEvent(withName: <eventName: String>, eventAttributes: <eventA
 }
 ```
 ### 6. DeepLink
-In order to track deep links with the Emarsys SDK, you need to call `trackDeepLink` in your AppDelegate's `application:continueUserActivity:restorationHandler:` method.
+In order to track email link clicks that opens the application directly with the Emarsys SDK, you need to call `trackDeepLink` in your AppDelegate's `application:continueUserActivity:restorationHandler:` method.
 ###### Objective-C
 ```objectivec
 -  (BOOL)application:(UIApplication *)application
