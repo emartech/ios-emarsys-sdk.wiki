@@ -1,5 +1,5 @@
 #### Contents
-- [What is Rich Notification?](#what-is-rich-notification?)
+- [What is Rich Notification?](#what-is-rich-notification)
     - [Requirements](#requirements)
     - [Restrictions and limitations](#restrictions-and-limitations)
     - [Setup](#setup)

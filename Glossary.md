@@ -1,7 +1,7 @@
 #### Contents
 - [Application password](#application-password)
 - [Application version](#application-version)
-- [Emarsys contact field/custom field](#emarsys-contact-field/custom-field)
+- [Emarsys contact field/custom field](#emarsys-contact-fieldcustom-field)
 - [Emarsys contact ID](#emarsys-contact-id)
 - [Event](#event)
 - [Hardware ID](#hardware-id)

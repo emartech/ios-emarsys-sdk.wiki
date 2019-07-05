@@ -5,12 +5,12 @@
     - [Protocol renamed](#protocol-renamed)
     - [AppDelegate window property](#appdelegate-window-property)
 - [Methods](#methods)
-    - [appLogin()](#applogin())
-    - [appLogin(contactFieldId, contactFieldvalue)](#applogin(contactfieldid,-contactfieldvalue))
+    - [appLogin()](#applogin)
+    - [appLogin(contactFieldId, contactFieldvalue)](#applogincontactfieldid-contactfieldvalue)
     - [appLogout](#applogout)
     - [setPushToken](#setpushtoken)
-    - [setPushToken(null)](#setpushtoken(null))
-    - [trackMessageOpen(info)](#trackmessageopen(info))
+    - [setPushToken(null)](#setpushtokennull)
+    - [trackMessageOpen(info)](#trackmessageopeninfo)
     - [statusDelegate](#statusdelegate)
 
 This is a guide on how to move from the Mobile Engage SDK to the new Emarsys SDK. This guide only covers the actual migration from the Mobile Engage SDK to the Emarsys SDK, please look at the [README](README.md) for more general details on how to get started with the Emarsys SDK.
@@ -49,7 +49,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, EMSEventHandler {
 ### AppDelegate window property
 
 > `Note`
-> 
+>
 > `window` property must exists in `AppDelegate`!
 
 
