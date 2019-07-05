@@ -30,6 +30,8 @@ pod 'EmarsysSDK', :git => 'git@github.com:emartech/ios-emarsys-sdk.git', :tag =>
 
 ## Classes
 
+### Protocol renamed
+
 The `MEEventHandler` interface was renamed to `EMSEventHandler`.
 
 ```swift
@@ -44,7 +46,41 @@ class AppDelegate: UIResponder, UIApplicationDelegate, EMSEventHandler {
 }
 ```
 
+### AppDelegate window property
+
+> `Note`
+> 
+> `window` property must exists in `AppDelegate`!
+
+
+The `window` property appears as optional according to the file interface,
+however if your app’s Info.plist file contains the UIMainStoryboardFile key.
+
+See this [link](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623056-window?language=objc "Window") for more information.
+
 ## Methods
+
+### setExperimentalFeatures
+
+The Emarsys SDK integrates Inapp, Predict by default, there is no need for setting experimental features if you had them set.
+
+### setCredentialsWithApplicationCode
+
+```swift
+let config = EMSConfig.make { builder in
+  ...
+  builder.setCredentialsWithApplicationCode(configuration.applicationCode, configuration.applicationPassword)
+  ...
+}
+```
+↓
+```swift
+let config = EMSConfig.make { builder in
+  ...
+  builder.mobileEngageApplicationCode(configuration.applicationCode)
+  ...
+}
+```
 
 ### appLogin()
 
