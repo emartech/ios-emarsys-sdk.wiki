@@ -2,6 +2,8 @@
 - [Migrate from Mobile Engage SDK](#migrate-from-mobile-engage-sdk)
 - [Project Configuration](#project-configuration)
 - [Classes](#classes)
+    - [Protocol renamed](#protocol-renamed)
+    - [AppDelegate window property](#appdelegate-window-property)
 - [Methods](#methods)
     - [appLogin()](#applogin())
     - [appLogin(contactFieldId, contactFieldvalue)](#applogin(contactfieldid,-contactfieldvalue))
