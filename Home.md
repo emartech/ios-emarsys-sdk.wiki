@@ -224,8 +224,6 @@ In order to react to an event, triggered from the InApp message, you can registe
 Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandler>
 ```
 ### 5. Predict
->Please be informed that Predict is not available with the current version of the Emarsys SDK
-
 We won't go into the details to introduce how Predict works, and what are the capabilities, but here we aim to explain the mapping between the Predict commands and our interface.
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more details.
 #### 5.1 Initialization
@@ -299,6 +297,10 @@ Emarsys.trackCustomEvent(withName: <eventName: String>, eventAttributes: <eventA
 }
 ```
 ### 6. DeepLink
+> `Note`
+>
+> For further information please check our DeepLink [page](https://github.com/emartech/ios-emarsys-sdk/wiki/DeepLink "DeepLink").
+
 In order to track email link clicks that opens the application directly with the Emarsys SDK, you need to call `trackDeepLink` in your AppDelegate's `application:continueUserActivity:restorationHandler:` method.
 ###### Objective-C
 ```objectivec
