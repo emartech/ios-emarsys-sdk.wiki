@@ -163,7 +163,7 @@ Emarsys.inbox.fetchNotifications { status, error in
     if let error = error {
         print(error as Any)
     } else if let status = status {
-        print("Notifications: \(status.notifications) badgeClount: \(status.badgeCount)")
+        print("Notifications: \(status.notifications) badgeCount: \(status.badgeCount)")
     }
 }
 ```
@@ -215,6 +215,7 @@ Emarsys.inApp.resume()
 ```
 #### 4.3 setEventHandler
 In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
+The eventHandler is a callback for InApp message event.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp setEventHandler:<eventHandler: id<EMSEventHandler>>];

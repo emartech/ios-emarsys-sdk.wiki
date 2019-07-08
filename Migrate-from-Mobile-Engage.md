@@ -1,4 +1,10 @@
 #### Contents
+- [Why Emarsys SDK over Mobile Engage SDK?](#why-emarsys-sdk-over-mobile-engage-sdk "Why use EmarsysSDK")
+    - [The workflow for linking/unlinking a contact to a device was too complex](#the-workflow-for-linkingunlinking-a-contact-to-a-device-was-too-complex "Contact workflow")
+    - [The API was stateful and limited our scalability](#the-api-was-stateful-and-limited-our-scalability "Scalability")
+    - [Swift first approach](#swift-first-approach "Swift first")
+    - [Repetition of arguments](#repetition-of-arguments "Repetition of arguments")
+    - [Unification of github projects](#unification-of-github-projects "Unification")
 - [Migrate from Mobile Engage SDK](#migrate-from-mobile-engage-sdk)
 - [Project Configuration](#project-configuration)
 - [Classes](#classes)
@@ -12,7 +18,24 @@
     - [setPushToken(null)](#setpushtokennull)
     - [trackMessageOpen(info)](#trackmessageopeninfo)
     - [statusDelegate](#statusdelegate)
+    
+### Why Emarsys SDK over Mobile Engage SDK?
 
+We learned a lot from running Mobile Engage SDK in the past 2 years and managed to apply these learnings and feedbacks in our new SDK.
+
+##### The workflow for linking/unlinking a contact to a device was too complex
+* We removed anonymous contacts from our API. This way you can always send behaviour events, opens without having the complexity to login first with an identified contact or use hard-to-understand anonymous contact concept
+##### The API was stateful and limited our scalability
+* We can scale with our new stateless APIs in the backend We now include anonymous inapp metrics support
+* We would like to make sure we understand end to end the experience of your app users and give you some insights through the data platform
+##### Swift first approach
+* We have improved the interoperability of our SDK with Swift. Using our SDK from Swift is now more convenient.
+#####  Repetition of arguments
+* We have improved the implementation workflow, so the energy is spent during the initial integration but not repeated during the life time of the app
+#####  Unification of github projects
+* The Predict SDK, The Emarsys core SDK, the Mobile Engage SDK and the corresponding sample app are all now in a single repository. You can now find up to date and tested usage examples easily.
+
+####Migrate from Mobile Engage SDK
 This is a guide on how to move from the Mobile Engage SDK to the new Emarsys SDK. This guide only covers the actual migration from the Mobile Engage SDK to the Emarsys SDK, please look at the [README](README.md) for more general details on how to get started with the Emarsys SDK.
 
 ## Project Configuration
@@ -52,9 +75,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, EMSEventHandler {
 >
 > `window` property must exists in `AppDelegate`!
 
-
-The `window` property appears as optional according to the file interface,
-however if your app’s Info.plist file contains the UIMainStoryboardFile key.
+For the `window` property please check the official Apple documentation as linked below:
 
 See this [link](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623056-window?language=objc "Window") for more information.
 
@@ -62,7 +83,7 @@ See this [link](https://developer.apple.com/documentation/uikit/uiapplicationdel
 
 ### setExperimentalFeatures
 
-The Emarsys SDK integrates Inapp, Predict by default, there is no need for setting experimental features if you had them set.
+The Emarsys SDK integrates Inapp, there is no need for any additional setting.
 
 ### setCredentialsWithApplicationCode
 
