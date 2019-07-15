@@ -114,7 +114,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 }
 ```
 #### 2.2 clearPushToken
-If you want to remove `pushToken` for the Contact, you can use `clearPushToken`
+If you want to remove `pushToken` for the Contact, you can use `clearPushToken`.
 ###### Objective-C
 ```objectivec
 [Emarsys.push clearPushTokenWithCompletionBlock:^(NSError *error) {
@@ -168,7 +168,7 @@ Emarsys.inbox.fetchNotifications { status, error in
 }
 ```
 #### 3.2 resetBadgeCount
-When your user opened the application inbox you might want to reset the unread count (badge). To do so you can use the `resetBadgeCount` method.
+When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method.
 ###### Objective-C
 ```objectivec
 [Emarsys.inbox resetBadgeCountWithCompletionBlock:^(NSError *error) {
@@ -194,7 +194,7 @@ Emarsys.inbox.trackNotificationOpen(with: <notification: EMSNotification>) { err
 ```
 ### 4. InApp
 #### 4.1 pause
-When a critical activity starts and should not be interrupted by InApp, `pause` InApp messages
+When a critical activity starts and should not be interrupted by InApp, `pause` InApp messages.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp pause];
@@ -204,7 +204,7 @@ When a critical activity starts and should not be interrupted by InApp, `pause` 
 Emarsys.inApp.pause()
 ```
 #### 4.2 resume
-In order to show inApp messages after being paused use the `resume` method
+In order to show inApp messages after being paused, use the `resume` method.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp resume];
@@ -214,8 +214,8 @@ In order to show inApp messages after being paused use the `resume` method
 Emarsys.inApp.resume()
 ```
 #### 4.3 setEventHandler
-In order to react to an event, triggered from the InApp message, you can register for it using the `setEventHandler` method.
-The eventHandler is a callback for InApp message event.
+In order to react to an event triggered from the InApp message, you can register for it using the `setEventHandler` method.
+The eventHandler is a callback for an InApp message event.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp setEventHandler:<eventHandler: id<EMSEventHandler>>];
@@ -232,7 +232,7 @@ To use Predict functionality you have to setup your `merchantId` during the init
 In order to track Predict events you can use the methods available on our Predict interface.
 #### 5.2 trackCart
 When you want to track the cart items in the basket you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
-which can be used in your application for your own CartItems and then simply use the same items with the SDK
+which can be used in your application for your own CartItems and then simply use the same items with the SDK.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackCartWithCartItems:<cartItems: NSArray<EMSCartItem *> *>];
@@ -242,7 +242,7 @@ which can be used in your application for your own CartItems and then simply use
 Emarsys.predict.trackCart(withCartItems: <cartItems: Array<EMSCartItem>>)
 ```
 #### 5.3 trackPurchase
-To report a purchase event you should call `trackPurchase` with the items purchased and with an `orderId`
+To report a purchase event you should call `trackPurchase` with the items purchased and with an `orderId`.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackPurchaseWithOrderId:<orderId: NSString>
@@ -300,9 +300,9 @@ Emarsys.trackCustomEvent(withName: <eventName: String>, eventAttributes: <eventA
 ### 6. DeepLink
 > `Note`
 >
-> For further information please check our DeepLink [page](https://github.com/emartech/ios-emarsys-sdk/wiki/DeepLink "DeepLink").
+> Please check our DeepLink [page](https://github.com/emartech/ios-emarsys-sdk/wiki/DeepLink "DeepLink") for more information.
 
-In order to track email link clicks that opens the application directly with the Emarsys SDK, you need to call `trackDeepLink` in your AppDelegate's `application:continueUserActivity:restorationHandler:` method.
+In order to track email link clicks that open the application directly with the Emarsys SDK, you need to call `trackDeepLink` in your AppDelegate's `application:continueUserActivity:restorationHandler:` method.
 ###### Objective-C
 ```objectivec
 -  (BOOL)application:(UIApplication *)application
@@ -323,7 +323,7 @@ func application(_ application: UIApplication, continue userActivity: NSUserActi
     })
 }
 ```
-The (BOOL) return value of Emarsys.trackDeepLink indicates whether the UserActivity contained a Mobile Engage email deeplink and whether it was handled by the SDK.
+The (BOOL) return value of Emarsys.trackDeepLink indicates whether the UserActivity contained a Mobile Engage email deep link and whether it was handled by the SDK.
 
 The first parameter is the UserActivity that comes from the AppDelegate’s `application:continueUserActivity:restorationHandler:` method.
 
