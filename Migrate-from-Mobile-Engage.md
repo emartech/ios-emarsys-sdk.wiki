@@ -22,13 +22,13 @@
 ### Why Emarsys SDK over Mobile Engage SDK?
 
 We learned a lot from running Mobile Engage SDK in the past 2 years and managed to apply these learnings and feedbacks in our new SDK. 
-We would like to make sure we understand end to end the experience of your app users and give you some insights through the data platform.
+We would like to make sure we understand end-to-end the experience of your app users and give you some insights through the data platform.
 
 ##### The workflow for linking/unlinking a contact to a device was too complex
 * We removed anonymous contacts from our API. This way you can always send behaviour events, opens without having the complexity to login first with an identified contact or use hard-to-understand anonymous contact concept
 
 ##### The API is stateless
-* We can scale with our new stateless APIs in the backend We now include anonymous inapp metrics support
+* We can scale with our new stateless APIs in the backend. We now include anonymous in-app metrics support
 
 ##### Swift first approach
 * We have improved the interoperability of our SDK with Swift. Using our SDK from Swift is now more convenient.
@@ -111,7 +111,7 @@ A call of `MobileEngage.appLogin` without parameters is no longer necessary. You
 
 ### appLogin(contactFieldId, contactFieldvalue)
 
-The workflow for linking a device to a contact was changed slightly. Instead of passing both the *contactFieldId* and the *contactFieldValue* when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the EmarsysSDK.
+The workflow for linking a device to a contact was changed slightly. Instead of passing both the *contactFieldId* and the *contactFieldValue* when the user logs in, you now only need to send the *contactFieldValue*. The *contactFieldId* is set once during the configuration of the Emarsys SDK.
 
 ```swift
 MobileEngage.appLogin(contactFieldId, contactFieldvalue)
@@ -149,7 +149,7 @@ Emarsys.push.setPushToken(deviceToken)
 
 ### setPushToken(null)
 
-If you were calling the `setPushToken` method with `null` in order to remove the token you need to change those calls to use the dedicated method `removePushToken` instead.
+If you were calling the `setPushToken` method with `null` in order to remove the token, you need to change those calls to use the dedicated method `removePushToken` instead.
 
 ```swift
 MobileEngage.setPushToken(null)
