@@ -7,7 +7,7 @@
 ## What is Rich Notification?
 Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
 #### Requirements
-1. MobileEngage backend is setup for sending push notifications already
+1. Mobile Engage backend is setup for sending push notifications already
 2. application is setup for receiving push notifications already
 3. use Emarsys SDK notification extension as mentioned in documentation
 #### Restrictions and limitations
@@ -24,8 +24,8 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
 
 #### Setup
 
-1. Add a new Notification Service Extension target to your project
-2. Add the `EmarsysNotificationService` to this target in the Podfile
+1. Add a new Notification Service Extension target to your project.
+2. Add the `EmarsysNotificationService` to this target in the Podfile.
 
     `Podfile`
    ```ruby
@@ -37,8 +37,8 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
      pod 'EmarsysNotificationService'
    end
    ```
-3. Install pods with the "pod install" command
-4. If your selected language is Swift, then create a Bridging-Header for your new target
+3. Install pods with the "pod install" command.
+4. If your selected language is Swift, then create a Bridging-Header for your new target.
 
     `<NameOfYourExtension-Bridging-Header.h>`
     ```swift
@@ -53,4 +53,4 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
     class NotificationService: EMSNotificationService {
     }
     ```
-6. That's it. If you stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application")
+6. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").
