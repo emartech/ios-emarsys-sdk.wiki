@@ -4,7 +4,7 @@
 - [What is NOT deep linking?](#what-is-not-deep-linking)
 
 ## What is deep linking?
-In the context of mobile apps, deep linking is a term which describes the flow when a user tap a link the mobile application opens instead of the page in browser.
+In the context of mobile apps, deep linking is a term which describes the flow when a user tap on a link opens the mobile application instead of the page in a browser.
 #### Requirements
 1. Enable HTTPS on existing link domains by adding certificates
 
@@ -93,4 +93,4 @@ Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set ac
 #### `inApp` to `external url` event
 Using the __Emarsys SDK__'s __in app messaging__ feature the customer can set action in the __inApp message__ which contains an url and when being triggered by the user the url will be opened outside of the application.
 #### `custom data fields`
-On the __Mobile Engage / Push__ page there is an option to set __custom data fields__ which are traveling in the __push payload__ and which are extractable when the push arrives into the application.
+On the __Mobile Engage / Push__ page there is an option to set __custom data fields__ which are traveling in the __push payload__ and which are extractable when the push message arrives into the application.
