@@ -50,7 +50,7 @@ pod 'CoreSDK'
 ```
 ↓
 ```
-pod 'EmarsysSDK', :git => 'git@github.com:emartech/ios-emarsys-sdk.git', :tag => '1.99.0'
+pod 'EmarsysSDK'
 ```
 
 ## Classes
