@@ -53,4 +53,17 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
     class NotificationService: EMSNotificationService {
     }
     ```
-6. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").
+6. Request authorization for push notifications in the `AppDelegate` `application:didFinishLaunchingWithOptions:` method, like in our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application")
+   ```swift
+    application.registerForRemoteNotifications()
+
+    var options: UNAuthorizationOptions = [.alert, .sound, .badge]
+    UNUserNotificationCenter.current().requestAuthorization(options: options) { [unowned self] granted, error in
+        print(granted, error ?? "no error")
+        if (granted) {
+            Emarsys.notificationCenterDelegate.eventHandler = self
+            UNUserNotificationCenter.current().delegate = Emarsys.notificationCenterDelegate
+        }
+    }
+   ```
+7. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").
