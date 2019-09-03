@@ -33,8 +33,7 @@ To configure the SDK, the following has to be done in the `AppDelegate` of the a
 ```objectivec
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder *builder) {
-        [builder setMobileEngageApplicationCode:<applicationCode: NSString>
-                            applicationPassword:<applicationPassword: NSString>];
+        [builder setMobileEngageApplicationCode:<applicationCode: NSString>];
         [builder setContactFieldId:<contactFieldId: NSNumber>];
         [builder setMerchantId:<predictMerchantId: NSString>];
     }];
@@ -47,7 +46,7 @@ To configure the SDK, the following has to be done in the `AppDelegate` of the a
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
     let config = EMSConfig.make { builder in
-        builder.setMobileEngageApplicationCode(<applicationCode: String>, applicationPassword: <applicationPassword: String>)
+        builder.setMobileEngageApplicationCode(<applicationCode: String>)
         builder.setContactFieldId(<contactFieldId: Number>)
         builder.setMerchantId(<predictMerchantId: String>)
     }
