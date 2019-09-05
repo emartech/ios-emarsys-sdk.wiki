@@ -23,7 +23,13 @@
     - [5.4 trackItemView](#54-trackitemview)
     - [5.5 trackCategoryView](#55-trackcategoryview)
     - [5.6 trackSearchTerm](#56-tracksearchterm)
-    - [5.7 trackCustomEvent](#57-trackcustomevent)
+    - [5.7 trackTag](#57-tracktag)
+    - [5.8 recommendProducts](#58-recommendproducts)
+        - [5.8.1 recommendationLogic](#581-recommendationlogic)
+        - [5.8.2 recommendationFilters](#582-recommendationfilters)
+        - [5.8.3 limit](#583-limit)
+        - [5.8.4 productsBlock](#584-productsblock)
+    - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
 - [6. DeepLink](#6-deeplink)
 
 ### 1. First steps
@@ -282,19 +288,90 @@ To report search terms entered by the contact use `trackSearchTerm` method.
 ```swift
 Emarsys.predict.trackSearch(withSearchTerm: <searchTerm: String>)
 ```
-#### 5.7 trackCustomEvent
-If you want to track custom events, the `trackCustomEvent` method should be used, where the `eventName` parameter is required, but the other attributes are optional.
+#### 5.7 trackTag
+To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
 ###### Objective-C
 ```objectivec
-[Emarsys trackCustomEventWithName:<eventName: NSString>
-                  eventAttributes:<eventAttributes: NSDictionary<NSString, NSString>
-                  completionBlock:^(NSError *error) {
-                  }];
+[Emarsys.predict trackTag:<tag: NSString>
+           withAttributes:<attributes: NSDictionary<NSString, NSString>];
 ```
 ###### Swift
 ```swift
-Emarsys.trackCustomEvent(withName: <eventName: String>, eventAttributes: <eventAttributes: NSDictionary<String, String>) { error in
-}
+Emarsys.predict.trackTag(<tag: String>, withAttributes: <attributes: [String: String]?>)
+```
+#### 5.8 recommendProducts
+With Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+> __`Note`__
+>
+> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendation!
+##### 5.8.1 recommendationLogic
+This is a required parameter of the `recommendProducts` method.
+ The currently supported logics are:
+* `SEARCH` - based on `searchTerm`
+* `CART` - based on `cartItems`
+* `RELATED` - based on `itemViewId`
+* `CATEGORY` - based on `categoryPath`
+* `ALSO_BOUGHT` - based on `itemViewId`
+* `POPULAR` - based on `categoryPath`
+You can pass the values to the chosen recommendation logic, but if you leave it empty the SDK handles it and uses the last tracked values.
+##### 5.8.2 recommendationFilters
+This is an optional parameter of the `recommendProducts` method.
+You can filter `product recommendations` with the SDK by building `RecommendationFilters`.
+There are two types of filters: `Exclude` or `Include`.
+In every case there are four types of comparators you can use to compare your chosen field to expectationValue:
+* `isValue` - checking if the `field` is matching the `value`
+* `inValues` - any of the `values` has a match with the `field`
+* `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+
+For further information please check the predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
+##### 5.8.3 limit
+This is an optional parameter of the `recommendProducts` method.
+
+You can limit the number of recommended `products` received by defining a limit.
+This is an optional parameter, by default it's value is `5`.
+
+##### 5.8.4 productsBlock
+This is a required parameter of the `recommendProducts` method.
+
+The SDK is going to retrieve recommended `products` via it's `productsBlock`
+###### Objective-C
+```objectivec
+[Emarsys.predict recommendProductsWithLogic:[EMSLogic searchWithSearchTerm:@"shirt"]
+                                                            filters:@[[EMSRecommendationFilter excludeFilterWithField:@"category"
+                                                                                                              isValue:@"women"]]
+                                                              limit:@10
+                                                      productsBlock:^(NSArray<EMSProduct *> *products, NSError *error) {
+                                                          if (products) {
+                                                              for (EMSProduct *product in products) {
+                                                                  NSLog([product description]);
+                                                              }
+                                                          } else {
+                                                              NSLog(error.localizedDescription);
+                                                          }
+                                                      }];
+```
+###### Swift
+```swift
+Emarsys.predict.recommendProducts(with: EMSLogic.search(withSearchTerm: "shirt"), filters: [EMSRecommendationFilter.excludeFilter(withField: "category", isValue: "women")], limit: 10) { products, error in
+            if let products = products {
+                for product in products {
+                    print("\(product)")
+                }
+            } else if let error = error {
+                print("\(error.localizedDescription)")
+            }
+        }
+```
+#### 5.9 trackRecommendationClick
+Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+###### Objective-C
+```objectivec
+[Emarsys.predict trackRecommendationClick:<product: EMSProduct>];
+```
+###### Swift
+```swift
+Emarsys.predict.trackRecommendationClick(<product: EMSProduct>)
 ```
 ### 6. DeepLink
 > `Note`
