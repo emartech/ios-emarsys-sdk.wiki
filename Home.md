@@ -35,6 +35,11 @@
 ### 1. First steps
 #### 1.1 Initialization
 To configure the SDK, the following has to be done in the `AppDelegate` of the application:
+> __`Note`__
+>
+> mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
+>
+> predictMerchantId: is needed if you want to use Predict features
 ###### Objective-C
 ```objectivec
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -76,6 +81,9 @@ Emarsys.setContactWithContactFieldValue(<contactFieldValue: String>) { error in
 ```
 #### 1.3 clearContact
 When the user signs out, the `clearContact` method should be used:
+> __`Note`__
+>
+> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
 ###### Objective-C
 ```objectivec
 [Emarsys clearContactWithCompletionBlock:^(NSError *error) {
