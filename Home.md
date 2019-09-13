@@ -238,14 +238,14 @@ The eventHandler is a callback for an InApp message event.
 Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandler>
 ```
 ### 5. Predict
-We won't go into the details to introduce how Predict works, and what are the capabilities, but here we aim to explain the mapping between the Predict commands and our interface.
+We won't go into the details to introduce how Predict works, and what its capabilities are, but here we aim to explain the mapping between the Predict commands and our interface.
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more details.
 #### 5.1 Initialization
-To use Predict functionality you have to setup your `merchantId` during the initialization of the SDK.
-In order to track Predict events you can use the methods available on our Predict interface.
+To use the Predict functionality, you have to setup your `merchantId` during the initialization of the SDK.
+In order to track Predict events, you can use the methods available on our Predict interface.
 #### 5.2 trackCart
 When you want to track the cart items in the basket you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
-which can be used in your application for your own CartItems and then simply use the same items with the SDK.
+that can be used in your application for your own CartItems and then simply use the same items with the SDK.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackCartWithCartItems:<cartItems: NSArray<EMSCartItem *> *>];
@@ -297,7 +297,7 @@ To report search terms entered by the contact use `trackSearchTerm` method.
 Emarsys.predict.trackSearch(withSearchTerm: <searchTerm: String>)
 ```
 #### 5.7 trackTag
-To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
+To track custom tags, use the `trackTag` method, where the `eventName` parameter is required, but the `attributes` is optional.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackTag:<tag: NSString>
@@ -308,7 +308,7 @@ To track custom tags, use the `trackTag` method, where, the `eventName` paramete
 Emarsys.predict.trackTag(<tag: String>, withAttributes: <attributes: [String: String]?>)
 ```
 #### 5.8 recommendProducts
-With Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+With the Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
 > __`Note`__
 >
 > `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendation!
@@ -321,7 +321,7 @@ This is a required parameter of the `recommendProducts` method.
 * `CATEGORY` - based on `categoryPath`
 * `ALSO_BOUGHT` - based on `itemViewId`
 * `POPULAR` - based on `categoryPath`
-You can pass the values to the chosen recommendation logic, but if you leave it empty the SDK handles it and uses the last tracked values.
+You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 ##### 5.8.2 recommendationFilters
 This is an optional parameter of the `recommendProducts` method.
 You can filter `product recommendations` with the SDK by building `RecommendationFilters`.
@@ -332,7 +332,7 @@ In every case there are four types of comparators you can use to compare your ch
 * `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 * `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 
-For further information please check the predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
+For further information please check the Predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
 ##### 5.8.3 limit
 This is an optional parameter of the `recommendProducts` method.
 
@@ -372,7 +372,7 @@ Emarsys.predict.recommendProducts(with: EMSLogic.search(withSearchTerm: "shirt")
         }
 ```
 #### 5.9 trackRecommendationClick
-Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackRecommendationClick:<product: EMSProduct>];
