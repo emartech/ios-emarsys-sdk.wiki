@@ -1,42 +1,42 @@
 ## What is Config?
-Emarsys SDK now provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK.
+Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way without restarting the SDK.
 
 > `Note`
 >
 > Please keep in mind, if any error occurs during the change process the involved feature will be turned off.
 
-#### Use cases of applicationCode change
-1. Turn on Mobile Engage feature
+#### Use cases of `applicationCode` change
+1. Turn on __Mobile Engage__ feature
 
-   There was no applicationCode set in the SDK before and with Config it can be set from nil to a valid code.
+   There was no `applicationCode` set in the SDK before and with `Config` it can be set from nil to a valid code.
    
-2. Turn off Mobile Engage feature
+2. Turn off __Mobile Engage__ feature
 
-   Erase a previously set applicationCode and disable the feature by setting it to nil
+   Erase a previously set `applicationCode` and disable the feature by setting it to nil
 
-3. Use a different applicationCode
+3. Use a different `applicationCode`
 
-   Change a previously set applicationCode to a new one
+   Change a previously set `applicationCode` to a new one
    
-#### Use cases of merchantId change
-1. Turn on Predict feature
+#### Use cases of `merchantId` change
+1. Turn on __Predict__ feature
 
-   There was no merchantId set in the SDK before and with Config it can be set from nil to a valid merchantId.
+   There was no `merchantId` set in the SDK before and with `Config` it can be set from nil to a valid `merchantId`.
    
-2. Turn off Predict feature
+2. Turn off __Predict__ feature
     
-   Erase a previously set merchantId and disable the feature by setting it to nil
+   Erase a previously set `merchantId` and disable the feature by setting it to nil
    
-3. Use a different merchantId
+3. Use a different `merchantId`
 
-   Change a previously set merchantId to a new one
+   Change a previously set `merchantId` to a new one
    
 
 #### changeApplicationCode
 
 > `Note`
 >
-> If any error occurs during the change process, the completionBlock will be called with an error and the Mobile Engage feature will be turned off.
+> If any error occurs during the change process, the completionBlock will be called with an error and the __Mobile Engage__ feature will be turned off.
 ###### Objective-C
 ```objectivec
 [Emarsys.config changeApplicationCode:<applicationCode: NSString>
@@ -60,7 +60,7 @@ Errors can be handled in the completionBlock.
 
 > `Note`
 >
-> If any error occurs during the change process the Predict feature will be turned off.
+> If any error occurs during the change process the __Predict__ feature will be turned off.
 ###### Objective-C
 ```objectivec
 [Emarsys.config changeMerchantId:<merchantId: NSString>];
@@ -72,7 +72,7 @@ Emarsys.config.changeMerchantId(<merchantId: String>)
 
 #### applicationCode
 
-Provides what is the actual applicationCode set in the SDK
+Provides what is the actual `applicationCode` set in the SDK
 ###### Objective-C
 ```objectivec
 [Emarsys.config applicationCode];
@@ -83,7 +83,7 @@ Emarsys.config.applicationCode()
 ```
 #### merchantId
 
-Provides what is the actual merchantId set in the SDK
+Provides what is the actual `merchantId` set in the SDK
 ###### Objective-C
 ```objectivec
 [Emarsys.config merchantId];
@@ -95,7 +95,7 @@ Emarsys.config.merchantId()
 
 #### contactFieldId
 
-Provides what is the actual contactFieldId set in the SDK
+Provides what is the actual `contactFieldId` set in the SDK
 ###### Objective-C
 ```objectivec
 [Emarsys.config contactFieldId];
