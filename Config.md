@@ -58,9 +58,6 @@ Errors can be handled in the completionBlock.
 
 #### changeMerchantId
 
-> `Note`
->
-> If any error occurs during the change process the __Predict__ feature will be turned off.
 ###### Objective-C
 ```objectivec
 [Emarsys.config changeMerchantId:<merchantId: NSString>];
