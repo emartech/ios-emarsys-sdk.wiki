@@ -1,10 +1,6 @@
 ## What is Config?
 Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way without restarting the SDK.
 
-> `Note`
->
-> Please keep in mind, if any error occurs during the change process the involved feature will be turned off.
-
 #### Use cases of `applicationCode` change
 1. Turn on __Mobile Engage__ feature
 
