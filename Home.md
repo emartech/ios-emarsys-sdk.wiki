@@ -417,4 +417,4 @@ The second parameter is optional, it is a closure/block that provides the source
 For more information, read the [relevant iOS documentation.](https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html#//apple_ref/doc/uid/TP40016308-CH12-SW1 "Support Universal Links")
 
 ### 7. ApplicationCode and merchantId change
-Emarsys SDK now provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK.
+Emarsys SDK provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK. Please check our Config [page](https://github.com/emartech/ios-emarsys-sdk/wiki/Config "Config") for more information.
