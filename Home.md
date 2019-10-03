@@ -414,3 +414,6 @@ The first parameter is the UserActivity that comes from the AppDelegate’s `app
 The second parameter is optional, it is a closure/block that provides the source Url that was extracted from the UserActivity.
 
 For more information, read the [relevant iOS documentation.](https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html#//apple_ref/doc/uid/TP40016308-CH12-SW1 "Support Universal Links")
+
+### 7. ApplicationCode and merchantId change
+Emarsys SDK now provides a solution for applicationCode and merchantId change in a convenient way without restarting the SDK.
