@@ -31,6 +31,7 @@
         - [5.8.4 productsBlock](#584-productsblock)
     - [5.9 trackRecommendationClick](#59-trackrecommendationclick)
 - [6. DeepLink](#6-deeplink)
+- [7. ApplicationCode and merchantId change](#7-deeplink)
 
 ### 1. First steps
 #### 1.1 Initialization
