@@ -2,6 +2,7 @@
 - [Which version of the iOS platform is supported by the SDK?](#which-version-of-the-iOS-platform-is-supported-by-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
+- [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 
 
 #### Which version of the iOS platform is supported by the SDK?
