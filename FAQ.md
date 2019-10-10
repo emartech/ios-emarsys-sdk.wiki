@@ -15,3 +15,7 @@ We only offer support for the latest version of the SDK. If you run an earlier v
 #### Can the Emarsys Mobile SDK be integrated with React Native apps?
 
 As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
+
+#### What happens with the SDK events when the device is offline?
+
+Emarsys SDK features an offline queue. All SDK events including logins, logouts, custom events, enter this queue first. As long as the device is online, this queue is processed and events get sent to the Mobile Engage backend continuously. While the device is offline, the queue stores the SDK events temporarily and when the SDK detects that network connectivity is back, it restarts the event sending. The events stay in the queue until response from the server is received, so the SDK can resend events in case a network error or a timeout occurs during sending or the server responds with a recoverable error code. If the server responds with a non-recoverable error code, e.g. authentication failure, the event is discarded.
