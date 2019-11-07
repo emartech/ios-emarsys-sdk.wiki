@@ -5,7 +5,7 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 1. Turn on __Mobile Engage__ feature
 
    There was no `applicationCode` set in the SDK before and with `Config` it can be set from nil to a valid code.
-   
+
 2. Turn off __Mobile Engage__ feature
 
    Erase a previously set `applicationCode` and disable the feature by setting it to nil
@@ -13,20 +13,20 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 3. Use a different `applicationCode`
 
    Change a previously set `applicationCode` to a new one
-   
+
 #### Use cases of `merchantId` change
 1. Turn on __Predict__ feature
 
    There was no `merchantId` set in the SDK before and with `Config` it can be set from nil to a valid `merchantId`.
-   
+
 2. Turn off __Predict__ feature
-    
+
    Erase a previously set `merchantId` and disable the feature by setting it to nil
-   
+
 3. Use a different `merchantId`
 
    Change a previously set `merchantId` to a new one
-   
+
 
 #### changeApplicationCode
 
@@ -47,7 +47,7 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 Emarsys.config.changeApplicationCode(applicationCodeValue.text) { error in
             if error != nil {
                 print("\(error)")
-            }        
+            }
         }
 ```
 Errors can be handled in the completionBlock.
@@ -85,9 +85,7 @@ Provides what is the actual `merchantId` set in the SDK
 ```swift
 Emarsys.config.merchantId()
 ```
-
 #### contactFieldId
-
 Provides what is the actual `contactFieldId` set in the SDK
 ###### Objective-C
 ```objectivec
@@ -96,4 +94,34 @@ Provides what is the actual `contactFieldId` set in the SDK
 ###### Swift
 ```swift
 Emarsys.config.contactFieldId()
+```
+#### hardwareId
+Provides what is the actual `hardwareId` used by the SDK
+###### Objective-C
+```objectivec
+[Emarsys.config hardwareId];
+```
+###### Swift
+```swift
+Emarsys.config.hardwareId
+```
+#### language
+Provides what is the actual `language` of the application
+###### Objective-C
+```objectivec
+[Emarsys.config language];
+```
+###### Swift
+```swift
+Emarsys.config.language
+```
+#### notificationSettings
+Provides what is the actual `notificationSettings` set for the application
+###### Objective-C
+```objectivec
+[Emarsys.config notificationSettings];
+```
+###### Swift
+```swift
+Emarsys.config.notificationSettings
 ```
