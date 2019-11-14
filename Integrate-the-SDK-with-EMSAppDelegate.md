@@ -57,7 +57,7 @@ import EmarsysSDK
 class AppDelegate: EMSAppDelegate {
 
     override func provideEMSConfig() -> EMSConfig! {
-        EMSConfig.make { builder in
+        return EMSConfig.make { builder in
             builder.setMobileEngageApplicationCode(<applicationCode: String>)
             builder.setContactFieldId(<contactFieldId: Number>)
             builder.setMerchantId(<predictMerchantId: String>)
