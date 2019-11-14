@@ -1,4 +1,5 @@
 #### Contents
+- [Integrate with EMSAppDelegate](#integrate-with-emsappdelegate)
 - [1. First steps](#1-first-steps)
     - [1.1 Initialization](#11-initialization)
     - [1.2 setContact](#12-setcontact)
@@ -34,7 +35,20 @@
 - [6. DeepLink](#6-deeplink)
 - [7. ApplicationCode and merchantId change](#7-ApplicationCode-and-merchantId-change)
 
+### Integrate with EMSAppDelegate
+
+> `Note`
+>
+> The use of this approach is optional, you can follow the steps below to integrate the SDK.
+>
+We created an easier solution to integrate Emarsys SDK by inheriting from our EMSAppDelegate. Find our instructions [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Integrate-the-SDK-with-EMSAppDelegate "EMSAppDelegate guide")
+
 ### 1. First steps
+> `Note`
+>
+> Please complete the [required steps](https://github.com/emartech/ios-emarsys-sdk/blob/master/README.md "Readme") before proceeding
+>
+
 A Sample Application using the Emarsys SDK is available [here](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample). The Sample Application provides examples of how you can use the various features of the Emarsys SDK in a real application and what steps are needed e.g. to be able to receive push messages.
 
 #### 1.1 Initialization
