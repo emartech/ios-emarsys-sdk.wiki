@@ -332,10 +332,10 @@ To track custom tags, use the `trackTag` method, where the `eventName` parameter
 Emarsys.predict.trackTag(<tag: String>, withAttributes: <attributes: [String: String]?>)
 ```
 #### 5.8 recommendProducts
-With the Emarsys SDK you are able to ask for `product recommendations` based on different recommendation `logics`.
+With the Emarsys SDK you can ask for `product recommendations` based on different recommendation `logics`.
 > __`Note`__
 >
-> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendation!
+> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendations!
 ##### 5.8.1 recommendationLogic
 This is a required parameter of the `recommendProducts` method.
  The currently supported logics are:
@@ -350,7 +350,7 @@ This is a required parameter of the `recommendProducts` method.
 
 > __`Note`__
 >
-> For more information of the recommender logics, please visit [the official documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
+> For more information of the recommender logics, please visit [the official documentation].(https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation")
 
 You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
 ##### 5.8.2 recommendationFilters
@@ -363,7 +363,7 @@ In every case there are four types of comparators you can use to compare your ch
 * `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 * `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
 
-For further information please check the Predict [documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
+For further information please check the [Predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature")
 ##### 5.8.3 limit
 This is an optional parameter of the `recommendProducts` method.
 
