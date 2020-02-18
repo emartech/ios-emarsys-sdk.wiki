@@ -174,6 +174,38 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
     }
 }
 ```
+
+#### 2.4 setSilentMessageEventHandler
+In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
+The eventHandler is a callback for silent message event.
+###### Objective-C
+```objectivec
+[Emarsys.push setSilentMessageEventHandler:<silentMessageEventHandler: id<EMSEventHandler>>];
+```
+###### Swift
+```swift
+Emarsys.push.silentMessageEventHandler = <silentMessageEventHandler: EMSEventHandler>
+```
+
+#### 2.5 handleMessageWithUserInfo
+Silent messages arrives in `application:didReceivedRemoteNotification:fetchCompletionHandler:`, so in order to be able to handle them, call `handleMessageWithUserInfo:` method there, or inherit your appDelegate from our [EMSAppdelegate](https://github.com/emartech/ios-emarsys-sdk/wiki/Integrate-the-SDK-with-EMSAppDelegate "EMSAppDelegate") so we handle it for you.
+
+```objectivec
+- (void)         application:(UIApplication *)application
+didReceiveRemoteNotification:(NSDictionary *)userInfo
+      fetchCompletionHandler:(void (^)(UIBackgroundFetchResult result))completionHandler {
+    [Emarsys.push handleMessageWithUserInfo:userInfo];
+    completionHandler(UIBackgroundFetchResultNewData);
+}
+```
+
+```swift
+override func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        Emarsys.push.handleMessage(userInfo: userInfo)
+        completionHandler(.newData)
+    }
+```
+
 ### 3. Inbox
 #### 3.1 fetchNotifications
 In order to receive the inbox content, you can use the `fetchNotifications` method.

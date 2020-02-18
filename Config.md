@@ -30,6 +30,7 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 
 #### changeApplicationCode
 
+#### 1.1 changeApplicationCode
 > `Note`
 >
 > If any error occurs during the change process, the completionBlock will be called with an error and the __Mobile Engage__ feature will be turned off.
@@ -52,6 +53,31 @@ Emarsys.config.changeApplicationCode(applicationCodeValue.text) { error in
 ```
 Errors can be handled in the completionBlock.
 
+#### 1.2 changeApplicationCode and contactFieldId
+EmarsysSDK provides a way to change the contactField with the applicationCode as well.
+
+> `Note`
+>
+> If any error occurs during the change process, the completionBlock will be called with an error and the __Mobile Engage__ feature will be turned off, and the contactFieldId will be restored to the previously set one
+
+###### Objective-C
+```objectivec
+[Emarsys.config changeApplicationCode:<applicationCode: NSString>
+        contactFieldId:<contactFieldId: NSNumber>
+                          completionBlock:^(NSError *error) {
+                                if(error){
+                                    NSLog(error);
+                                }
+                            }];
+```
+###### Swift
+```swift
+Emarsys.config.changeApplicationCode(<applicationCode: String>, <contactFieldId: NSNumber>)  { error in
+        if error != nil {
+            print("\(error)")
+        }
+    }
+```
 #### changeMerchantId
 
 ###### Objective-C
