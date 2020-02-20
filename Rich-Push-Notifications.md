@@ -3,7 +3,7 @@
     - [Requirements](#requirements)
     - [Restrictions and limitations](#restrictions-and-limitations)
     - [Setup](#setup)
-
+    
 ## What is Rich Notification?
 Push notification could show media content and action buttons besides the title and body. Push notifications with these types of contents are called Rich Notifications.
 #### Requirements
@@ -24,8 +24,8 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
 
 #### Setup
 
-1. Add a new Notification Service Extension target to your project.
-2. Add the `EmarsysNotificationService` to this target in the Podfile.
+##### 1. Add a new Notification Service Extension target to your project.
+##### 2. Add the `EmarsysNotificationService` to this target in the Podfile.
 
     `Podfile`
    ```ruby
@@ -37,14 +37,14 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
      pod 'EmarsysNotificationService'
    end
    ```
-3. Install pods with the "pod install" command.
-4. If your selected language is Swift, then create a Bridging-Header for your new target.
+##### 3. Install pods with the "pod install" command.
+##### 4. If your selected language is Swift, then create a Bridging-Header for your new target.
 
     `<NameOfYourExtension-Bridging-Header.h>`
     ```swift
     #import <EmarsysNotificationService/EMSNotificationService.h>
     ```
-5. Open the NotificationService class in the target, and
+##### 5. Open the NotificationService class in the target, and
     * import the EmarsysNotificationService
     * extend the class `EMSNotificationService` instead of `UNNotificationServiceExtension`
     ```swift
@@ -53,7 +53,7 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
     class NotificationService: EMSNotificationService {
     }
     ```
-6. Request authorization for push notifications in the `AppDelegate` `application:didFinishLaunchingWithOptions:` method, like in our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application")
+##### 6. Request authorization for push notifications in the `AppDelegate` `application:didFinishLaunchingWithOptions:` method, like in our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application")
    ```swift
     application.registerForRemoteNotifications()
 
@@ -66,4 +66,11 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
         }
     }
    ```
-7. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").
+
+##### 7. Set an EventHandler for Notifications
+In order to react to an event, triggered by a push notification message, you have the following options:
+  * If you integrate the Emarsys SDK with the EMSAppDelegate, you just have to override the handleEvent method.
+  * Otherwise, you need to implement the EMSEventHandler protocol in your AppDelegate.
+
+
+##### 8. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").

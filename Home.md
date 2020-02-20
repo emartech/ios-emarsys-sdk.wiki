@@ -9,6 +9,7 @@
     - [2.1 setPushToken](#21-setpushtoken)
     - [2.2 clearPushToken](#22-clearpushtoken)
     - [2.3 trackMessageOpen](#23-trackmessageopen)
+    - [2.4 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
 - [3. Inbox](#3-inbox)
     - [3.1 fetchNotifications](#31-fetchnotifications)
     - [3.2 resetBadgeCount](#32-resetbadgecount)

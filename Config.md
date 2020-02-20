@@ -13,7 +13,10 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 3. Use a different `applicationCode`
 
    Change a previously set `applicationCode` to a new one.
+   
+4. Use a different `contactFieldId`
 
+   Change a previously set `contactFieldId`, to use a different contactField for authentication.
 #### Use cases of `merchantId` change
 1. Turn on __Predict__ feature
 
@@ -54,9 +57,11 @@ Emarsys.config.changeApplicationCode(applicationCodeValue.text) { error in
 Errors can be handled in the completionBlock.
 
 #### 1.2 changeApplicationCode and contactFieldId
-EmarsysSDK provides a way to change the contactField with the applicationCode as well.
+EmarsysSDK provides a way to change the `contactField` with the `applicationCode` as well.
 
 > `Note`
+>
+> When `contactFieldId` has been changed, the SDK will log out the user and a `setContactWithContactFieldValue` must be called again with the correct `contactFieldValue`.
 >
 > If any error occurs during the change process, the completionBlock will be called with an error and the __Mobile Engage__ feature will be turned off, and the contactFieldId will be restored to the previously set one
 
