@@ -209,7 +209,7 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
 
 ### 3. Inbox
 > __`Under Development`__
-> Please be aware that the Inbox feature is under development and therefore should not be included in any SDK integration at present. If you are interested in using this feature, please contact István Szabó, PM of SDK @ Emarsys.
+> Please be aware that the Inbox feature is under development and therefore should not be included in any SDK integration at present. We estimate that we will be able to accept pilot clients for this feature by Q3 2020.
 
 #### 3.1 fetchNotifications
 In order to receive the inbox content, you can use the `fetchNotifications` method.
