@@ -33,7 +33,7 @@
 - [5. DeepLink](#5-deeplink)
 - [6. ApplicationCode and merchantId change](#6-ApplicationCode-and-merchantId-change)
 - [7. Inbox](#7-inbox)
-    - [7.1 Device Centric Inbox](#71-devicecentricinbox)
+    - [7.1 Device Centric Inbox](#71-device-centric-inbox)
         - [7.1.1 fetchNotifications](#711-fetchnotifications)
         - [7.1.2 resetBadgeCount](#712-resetbadgecount)
         - [7.1.3 trackNotificationOpen](#713-tracknotificationopen)
