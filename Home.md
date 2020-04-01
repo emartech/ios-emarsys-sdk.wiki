@@ -44,8 +44,9 @@
 - [8. Geofence](#8-geofence)
     - [8.1 enable](#81-enable)
     - [8.2 disable](#82-disable)
-    - [8.3 setEventHandler](#83-seteventhandler)
-    - [8.4 requestAlwaysAuthorization](#84-requestalwaysauthorization)
+    - [8.3 isEnabled](#83-isenabled)
+    - [8.4 setEventHandler](#84-seteventhandler)
+    - [8.5 requestAlwaysAuthorization](#85-requestalwaysauthorization)
 
 
 ### Integrate with EMSAppDelegate
@@ -586,6 +587,7 @@ This requires permission for background locations from the user.
 >
 > Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage.
 > We recommend to use at least 50m of radius, to ensure that the triggers happen.
+> Based on the Apple documentation only 20 geofences/app can be used, so please be aware that our current geofencing solution is only works well when there is no other geofencing solution used in the application.
 
 
 ### Requirements
@@ -630,7 +632,19 @@ The `disable` method is responsible for disabling this feature
 Emarsys.geofence.disable()
 ```
 
-#### 8.3 setEventHandler
+#### 8.3 isEnabled
+The `isEnabled` method returns if the geofencing is currently enabled or not
+
+###### Objective-C
+```objectivec
+[Emarsys.geofence isEnabled];
+```
+###### Swift
+```swift
+Emarsys.geofence.isEnabled()
+```
+
+#### 8.4 setEventHandler
 In order to react to an event triggered by a geofence, you can register for it using the `setEventHandler` method.
 The eventHandler is a callback for a Geofence event.
 ###### Objective-C
@@ -642,7 +656,7 @@ The eventHandler is a callback for a Geofence event.
 Emarsys.geofence.eventHandler = <eventHandler: EMSEventHandler>
 ```
 
-#### 8.4 requestAlwaysAuthorization
+#### 8.5 requestAlwaysAuthorization
 The `requestAlwaysAuthorization` method is responsible for asking the required permissions from the user.
 Calling this method is not necessary, if your app already asked the user for the permissions.
 
