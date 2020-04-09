@@ -1,5 +1,6 @@
 #### Contents
 - [Integrate with EMSAppDelegate](#integrate-with-emsappdelegate)
+- [Integrate without EMSAppDelegate](#integrate-without-emsappdelegate)
 - [1. First steps](#1-first-steps)
     - [1.1 Initialization](#11-initialization)
     - [1.2 setContact](#12-setcontact)
@@ -56,6 +57,8 @@
 > The use of this approach is optional, you can follow the steps below to integrate the SDK.
 >
 We created an easier solution to integrate Emarsys SDK by inheriting from our EMSAppDelegate. Find our instructions [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Integrate-the-SDK-with-EMSAppDelegate "EMSAppDelegate guide")
+
+### Integrate without EMSAppDelegate
 
 ### 1. First steps
 > `Note`
