@@ -102,7 +102,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 #### 1.2 setContact
-After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`.
+After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`. Without setContact all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict.
 ###### Objective-C
 ```objectivec
 [Emarsys setContactWithContactFieldValue:<contactFieldValue: NSString>
