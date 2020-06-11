@@ -258,10 +258,6 @@ Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandler>
 
 ### 4. Predict
 
-### PILOT VERSION
-
-This Predict feature is still in pilot phase, please only use if you have a pilot agreement contract in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
-
 We won't go into the details to introduce how Predict works, and what its capabilities are, but here we aim to explain the mapping between the Predict commands and our interface.
 Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more details.
 #### 4.1 Initialization
@@ -579,8 +575,7 @@ Emarsys.messageInbox.remove(<tag: String>, fromMessage: <messageId: String>) { e
 
 ### PILOT VERSION
  
-This Geofence feature is still in pilot phase, please only use if you have a pilot agreement contract in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
-
+> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
 (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action for example a push notification. 
