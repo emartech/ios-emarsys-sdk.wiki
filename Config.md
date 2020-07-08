@@ -6,6 +6,10 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 
    There was no `applicationCode` set in the SDK before and with `Config` it can be set from nil to a valid code.
 
+> __`Note`__
+>
+> In that case when the SDK was setup with nil `applicationCode`, the developer is responsible to call `setPushToken:` with the valid deviceToken if it was received during when the SDK was in inactive state
+
 2. Turn off __Mobile Engage__ feature
 
    Erase a previously set `applicationCode` and disable the feature by setting it to nil.
