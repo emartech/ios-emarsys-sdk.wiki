@@ -271,7 +271,7 @@ In-App message, that takes place in the application's view hierarchy. Multiple i
 
 ##### 3.2.1 Implementation
 There are three ways to implement the inline In-App. 
-  - First way is the Interface Builder, this way eventHandler, completionListener and closeBlock cannot be set.
+  - First way is the Interface Builder, this way eventHandler, completionBlock and closeBlock cannot be set.
   - Secondly is fully from code, this way it must be set up with it's init method.
   - The last one is the mixed setup, for this the view must be created through interface builder, then the blocks must be set through code. 
 ##### 3.2.1 loadInAppWithViewId
@@ -299,7 +299,7 @@ inlineInApp.eventHandler = ^(NSString *eventName, NSDictionary<NSString *, NSObj
 ###### Swift
 ```swift
 inlineInApp.eventHandler = { name, payload in
-...
+    ...
 }   
 ```
 ##### 3.2.3 completionBlock
