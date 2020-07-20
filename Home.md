@@ -12,10 +12,17 @@
     - [2.3 trackMessageOpen](#23-trackmessageopen)
     - [2.4 setSilentMessageEventHandler](#24-setsilentmessageeventhandler)
     - [2.5 handleMessageWithUserInfo](#25-handlemessagewithuserinfo)
-- [3. InApp](#3-inapp)
-    - [3.1 pause](#31-pause)
-    - [3.2 resume](#32-resume)
-    - [3.3 setEventHandler](#33-seteventhandler)
+- [3. InApp](#3-in-app)
+    - [3.1 Overlay In-App](#31-overlay-inapp)
+        - [3.1.1 pause](#311-pause)
+        - [3.1.2 resume](#312-resume)
+        - [3.1.3 setEventHandler](#313-seteventhandler)
+    - [3.2 Inline In-App](#32-inline-in-app)
+        - [3.2.1 Implementation](#321-implementation)
+        - [3.2.2 loadInAppWithViewId](#322-loadInAppWithViewId)
+        - [3.2.3 eventHandler](#323-eventHandler)
+        - [3.2.4 completionBlock](#324-completionBlock)
+        - [3.2.5 closeBlock](#325-closeBlock)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -223,9 +230,11 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
     }
 ```
 
-### 3. InApp
-#### 3.1 pause
-When a critical activity starts and should not be interrupted by InApp, `pause` InApp messages.
+### 3. In-App
+#### 3.1 Overlay In-App
+A full screen In-App dialog, that hovers in front of the application. Only one can be displayed at a time.
+##### 3.1.1 pause
+When a critical activity starts and should not be interrupted by In-App, `pause` In-App messages.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp pause];
@@ -234,8 +243,8 @@ When a critical activity starts and should not be interrupted by InApp, `pause` 
 ```swift
 Emarsys.inApp.pause()
 ```
-#### 3.2 resume
-In order to show inApp messages after being paused, use the `resume` method.
+##### 3.1.2 resume
+In order to show In-App messages after being paused, use the `resume` method.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp resume];
@@ -244,9 +253,9 @@ In order to show inApp messages after being paused, use the `resume` method.
 ```swift
 Emarsys.inApp.resume()
 ```
-#### 3.3 setEventHandler
-In order to react to an event triggered from the InApp message, you can register for it using the `setEventHandler` method.
-The eventHandler is a callback for an InApp message event.
+##### 3.1.3 setEventHandler
+In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
+The eventHandler is a callback for an In-App message event.
 ###### Objective-C
 ```objectivec
 [Emarsys.inApp setEventHandler:<eventHandler: id<EMSEventHandler>>];
@@ -255,7 +264,74 @@ The eventHandler is a callback for an InApp message event.
 ```swift
 Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandler>
 ```
+#### 3.2 Inline In-App
+In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
+ 
+> `Note` The Inline In-App feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
 
+##### 3.2.1 Implementation
+There are three ways to implement the inline In-App. 
+  - First way is the Interface Builder, this way eventHandler, completionListener and closeBlock cannot be set.
+  - Secondly is fully from code, this way it must be set up with it's init method.
+  - The last one is the mixed setup, for this the view must be created through interface builder, then the blocks must be set through code. 
+##### 3.2.1 loadInAppWithViewId
+In order to load the inline In-App, the `loadInAppWithViewId` must be called with the corresponding viewId. When the view is created from the UI builder and this value has been set, this call is unnecessary.
+###### Objective-C
+```objectivec
+EMSInlineInAppView *inappView = [[EMSInlineInAppView alloc] initWithFrame:<frame: CGRect>];
+[self.inappView loadInAppWithViewId:@"view-id"];
+```
+###### Swift
+```swift
+let inlineInApp = EMSInlineInAppView(<frame: CGRect>)
+inlineInApp.loadInApp(withViewId: "view-id")        
+```
+##### 3.2.2 eventHandler
+In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
+The eventHandler is a callback for an In-App message event.
+
+###### Objective-C
+```objectivec
+inlineInApp.eventHandler = ^(NSString *eventName, NSDictionary<NSString *, NSObject *> *payload) {
+    ...
+};
+```
+###### Swift
+```swift
+inlineInApp.eventHandler = { name, payload in
+...
+}   
+```
+##### 3.2.3 completionBlock
+The completionBlock is triggered when the inline In-App message is loaded.
+
+###### Objective-C
+```objectivec
+inlineInApp.completionBlock = ^(NSError *error) {
+    ...
+};
+```
+###### Swift
+```swift
+inlineInApp.completionBlock = { error in
+    ...
+}   
+```
+##### 3.2.4 closeBlock
+The closeBlock is triggered when the close button has been clicked in the inline In-App message.
+
+###### Objective-C
+```objectivec
+inlineInApp.closeBlock = ^{
+    ...
+};
+```
+###### Swift
+```swift
+inlineInApp.closeBlock = {
+    ...
+}   
+```
 ### 4. Predict
 
 We won't go into the details to introduce how Predict works, and what its capabilities are, but here we aim to explain the mapping between the Predict commands and our interface.
