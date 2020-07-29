@@ -72,5 +72,19 @@ In order to react to an event, triggered by a push notification message, you hav
   * If you integrate the Emarsys SDK with the EMSAppDelegate, you just have to override the handleEvent method.
   * Otherwise, you need to implement the EMSEventHandler protocol in your AppDelegate.
 
+##### 8. Use other UNUserNotificationCenterDelegate
+In case you need to use other `UNUserNotificationCenterDelegate` solution, you can set that as a delegate to our `Emarsys.notificationCenterDelegate` and we call the methods of the delegate when our delegate methods were called.
 
-##### 8. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").
+##### 9. Use `EMSNotificationInformationDelegate`
+In case you need information about the received message, you can set your `EMSNotificationInformationDelegate` implementation as a delegate to our `Emarsys.notificationCenterDelegate` and we will call the method of the delegate with a `NotificationInformation` object.
+
+###### Objective-C
+```objectivec
+Emarsys.notificationCenterDelegate.notificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>;
+```
+###### Swift
+```swift
+Emarsys.notificationCenterDelegate.notificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>
+```
+
+##### 10. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").

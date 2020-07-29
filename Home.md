@@ -12,6 +12,7 @@
     - [2.3 trackMessageOpen](#23-trackmessageopen)
     - [2.4 setSilentMessageEventHandler](#24-setsilentmessageeventhandler)
     - [2.5 handleMessageWithUserInfo](#25-handlemessagewithuserinfo)
+    - [2.6 notificationInformationDelegate](#26-use-emsnotificationinformationdelegate)
 - [3. InApp](#3-in-app)
     - [3.1 Overlay In-App](#31-overlay-inapp)
         - [3.1.1 pause](#311-pause)
@@ -228,6 +229,18 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
         Emarsys.push.handleMessage(userInfo: userInfo)
         completionHandler(.newData)
     }
+```
+
+#### 2.6. Use `EMSNotificationInformationDelegate`
+In case you need information about the received message, you can set your `EMSNotificationInformationDelegate` implementation as a delegate to our `Emarsys.push` and we will call the method of the delegate with a `NotificationInformation` object.
+
+###### Objective-C
+```objectivec
+Emarsys.push.silentNotificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>;
+```
+###### Swift
+```swift
+Emarsys.push.silentNotificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>
 ```
 
 ### 3. In-App

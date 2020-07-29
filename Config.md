@@ -2,6 +2,11 @@
 Emarsys SDK now provides a solution for `applicationCode` and `merchantId` change in a convenient way, without restarting the SDK.
 
 #### Use cases of `applicationCode` change
+
+> `Note`
+>
+> When `changeApplicationCode` has been called, the SDK will log out the user and a `setContactWithContactFieldValue` must be called again with the correct `contactFieldValue`.
+
 1. Turn on __Mobile Engage__ feature
 
    There was no `applicationCode` set in the SDK before and with `Config` it can be set from nil to a valid code.
@@ -64,8 +69,6 @@ Errors can be handled in the completionBlock.
 EmarsysSDK provides a way to change the `contactField` with the `applicationCode` as well.
 
 > `Note`
->
-> When `contactFieldId` has been changed, the SDK will log out the user and a `setContactWithContactFieldValue` must be called again with the correct `contactFieldValue`.
 >
 > If any error occurs during the change process, the completionBlock will be called with an error and the __Mobile Engage__ feature will be turned off, and the contactFieldId will be restored to the previously set one
 
