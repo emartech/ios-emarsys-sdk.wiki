@@ -26,7 +26,6 @@ Emarsys SDK features an offline queue. All SDK events including e.g. logins, log
 For globally available features:
 * push: open and action button click events
 * in-app: view and action button click events
-* trackDeepLink events but only in case your Activity has no onNewIntent overriden
 
 For features requiring pilot agreement:
 * geofence: enter events
