@@ -3,7 +3,7 @@
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
-- [What data is collected automatically by the Emarsys SDK?](abc)
+- [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/ios-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
 
 
 #### Which version of the iOS platform is supported by the SDK?
