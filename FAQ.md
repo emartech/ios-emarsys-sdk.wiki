@@ -26,7 +26,7 @@ Emarsys SDK features an offline queue. All SDK events including e.g. logins, log
 For globally available features:
 * app:start event whenever the mobile app is launched
 * anonymous login and device info when the SDK sees a mobile device for the first time
-** device info includes device platform, device language, device timezone, device model, application version,	os version, Emarsys SDK version
+* device info includes device platform, device language, device timezone, device model, application version,	os version, Emarsys SDK version
 * push: open and action button click events
 * in-app: view and action button click events
 
