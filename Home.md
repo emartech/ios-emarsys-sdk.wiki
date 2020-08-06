@@ -83,6 +83,9 @@ To configure the SDK, the following has to be done in the `AppDelegate` of the a
 > mobileEngageApplicationCode: is needed if you want to use Mobile Engage features
 >
 > predictMerchantId: is needed if you want to use Predict features
+>
+> If you want to share hardware id between applications you use Emarsys SDK in, further steps are requiered. This feature is only available from 2.7.0. For more information please read [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Shared-Hardware-Id "Shared Hardware Id")
+
 ###### Objective-C
 ```objectivec
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
