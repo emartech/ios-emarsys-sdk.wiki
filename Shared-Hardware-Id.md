@@ -11,7 +11,7 @@ For this to work, some additional steps are required.
 ![Shared Keychain Capability Screenshot](sharedKeychainCapabilityScreenshot.png)
 
 ##### 2. Call `setSharedKeychainAccessGroup` on EMSConfig builder at setup
-`setSharedKeychainAccessGroup` should be called with the chosen shared keyhchain access group, which was previously set up in xcode, prefixed by your teamId (you can look it up on apple developer site under Certificates, Identifiers & Profiles -> Identifiers -> App Id prefix eg: "XXXXXXXXX.com.emarsys.Shared")
+`setSharedKeychainAccessGroup` should be called with the chosen shared keyhchain access group, which was previously set up in xcode, prefixed by your teamId (you can look it up on apple developer site under _Certificates, Identifiers & Profiles -> Identifiers -> App Id prefix_ eg: "XXXXXXXXX.com.emarsys.Shared")
 
 
 ###### Objective-C
