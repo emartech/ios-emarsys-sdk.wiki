@@ -37,6 +37,7 @@
         - [4.8.2 recommendationFilters](#482-recommendationfilters)
         - [4.8.3 limit](#483-limit)
         - [4.8.4 productsBlock](#484-productsblock)
+        - [4.8.5 availabilityZones](#485-availabilityZones)
     - [4.9 trackRecommendationClick](#49-trackrecommendationclick)
     - [4.10 variants](#410-variants)
 - [5. DeepLink](#5-deeplink)
@@ -490,6 +491,15 @@ Emarsys.predict.recommendProducts(with: EMSLogic.search(withSearchTerm: "shirt")
             }
         }
 ```
+
+##### 4.8.5 availabilityZones
+
+This is an optional parameter of the `recommendProducts` method.
+
+You can presonalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
+
+For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
+
 #### 4.9 trackRecommendationClick
 The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
 ###### Objective-C
