@@ -16,7 +16,7 @@ We only offer support for the latest version of the SDK. If you run an earlier v
 
 #### Can the Emarsys Mobile SDK be integrated with React Native apps?
 
-As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
+As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable, and we have an example repository [here](https://github.com/emartech/react-native-emarsys-sdk) but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
 
 #### What happens with the SDK events when the device is offline?
 
