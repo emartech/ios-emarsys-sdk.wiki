@@ -57,6 +57,9 @@
     - [8.3 isEnabled](#83-isenabled)
     - [8.4 setEventHandler](#84-seteventhandler)
     - [8.5 requestAlwaysAuthorization](#85-requestalwaysauthorization)
+- [9. On Event Action](#9-on-event-action)
+    - [9.1 setEventHandler](#91-seteventhandler)
+
 
 
 ### Integrate with EMSAppDelegate
@@ -768,3 +771,21 @@ Calling this method is not necessary, if your app already asked the user for the
 ```swift
 Emarsys.geofence.requestAlwaysAuthorization()
 ```
+
+### 9. On Event Action
+
+Emarsys SDK supports a new way of creating actions in the applications by [tracking a customEvent](https://github.com/emartech/ios-emarsys-sdk/wiki#14-trackcustomevent "Track custom event"), this trigger happens in a `silent way`, no in-app or push is needed. All of the action types known from rich push messages are supported.
+
+For this to work an eventHandler should be set up in the SDK.
+
+#### 9.1 setEventHandler
+
+###### Objective-C
+```objectivec
+[Emarsys.onEventAction setEventHandler:id<EMSEventHandler>];
+```
+###### Swift
+```swift
+Emarsys.onEventAction.eventHandler = <eventHandler: EMSEventHandler>
+```
+
