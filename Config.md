@@ -163,3 +163,13 @@ Provides what is the actual `notificationSettings` set for the application.
 ```swift
 Emarsys.config.notificationSettings
 ```
+#### sdkVersion
+Provides the actual `sdkVersion`
+###### Objective-C
+```objectivec
+[Emarsys.config sdkVersion];
+```
+###### Swift
+```swift
+Emarsys.config.sdkVersion
+```

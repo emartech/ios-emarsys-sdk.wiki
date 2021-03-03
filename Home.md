@@ -8,11 +8,12 @@
     - [1.4 trackCustomEvent](#14-trackcustomevent)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
-    - [2.2 clearPushToken](#22-clearpushtoken)
-    - [2.3 trackMessageOpen](#23-trackmessageopen)
-    - [2.4 setSilentMessageEventHandler](#24-setsilentmessageeventhandler)
-    - [2.5 handleMessageWithUserInfo](#25-handlemessagewithuserinfo)
-    - [2.6 notificationInformationDelegate](#26-use-emsnotificationinformationdelegate)
+    - [2.2 pushToken](#22-pushtoken)
+    - [2.3 clearPushToken](#23-clearpushtoken)
+    - [2.4 trackMessageOpen](#24-trackmessageopen)
+    - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
+    - [2.6 handleMessageWithUserInfo](#26-handlemessagewithuserinfo)
+    - [2.7 notificationInformationDelegate](#27-use-emsnotificationinformationdelegate)
 - [3. InApp](#3-in-app)
     - [3.1 Overlay In-App](#31-overlay-inapp)
         - [3.1.1 pause](#311-pause)
@@ -182,7 +183,17 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
     }
 }
 ```
-#### 2.2 clearPushToken
+#### 2.2 pushToken
+The `pushToken` value can be retreived by this method
+###### Objective-C
+```objectivec
+[Emarsys.push pushToken];
+```
+###### Swift
+```swift
+Emarsys.push.pushToken
+```
+#### 2.3 clearPushToken
 If you want to remove `pushToken` for the Contact, you can use `clearPushToken`.
 ###### Objective-C
 ```objectivec
@@ -194,7 +205,7 @@ If you want to remove `pushToken` for the Contact, you can use `clearPushToken`.
 Emarsys.push.clearPushToken { error in
 }
 ```
-#### 2.3 trackMessageOpen
+#### 2.4 trackMessageOpen
 If you want to track whether the push messages have been opened, the `trackMessageOpen` method should be used.
 In the simplest case this call will be in the AppDelegate's `didReceiveRemoteNotification:fetchCompletionHandler:` method:
 ###### Objective-C
@@ -213,7 +224,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 }
 ```
 
-#### 2.4 setSilentMessageEventHandler
+#### 2.5 setSilentMessageEventHandler
 In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
 The eventHandler is a callback for silent message event.
 ###### Objective-C
@@ -225,7 +236,7 @@ The eventHandler is a callback for silent message event.
 Emarsys.push.silentMessageEventHandler = <silentMessageEventHandler: EMSEventHandler>
 ```
 
-#### 2.5 handleMessageWithUserInfo
+#### 2.6 handleMessageWithUserInfo
 Silent messages arrives in `application:didReceivedRemoteNotification:fetchCompletionHandler:`, so in order to be able to handle them, call `handleMessageWithUserInfo:` method there, or inherit your appDelegate from our [EMSAppdelegate](https://github.com/emartech/ios-emarsys-sdk/wiki/Integrate-the-SDK-with-EMSAppDelegate "EMSAppDelegate") so we handle it for you.
 
 ```objectivec
@@ -244,7 +255,7 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
     }
 ```
 
-#### 2.6. Use `EMSNotificationInformationDelegate`
+#### 2.7. Use `EMSNotificationInformationDelegate`
 In case you need information about the received message, you can set your `EMSNotificationInformationDelegate` implementation as a delegate to our `Emarsys.push` and we will call the method of the delegate with a `NotificationInformation` object.
 
 ###### Objective-C
