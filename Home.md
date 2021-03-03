@@ -89,6 +89,10 @@ To configure the SDK, the following has to be done in the `AppDelegate` of the a
 > predictMerchantId: is needed if you want to use Predict features
 >
 > If you want to share hardware id between applications you use Emarsys SDK in, further steps are requiered. This feature is only available from 2.7.0. For more information please read [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Shared-Hardware-Id "Shared Hardware Id")
+>
+> The console logging is only working on DEBUG mode
+
+Our default console logging is only showing logs when you call an unallowed method. You are able to modify the allowed loglevels for console logging, by setting it during the setup.
 
 ###### Objective-C
 ```objectivec
@@ -97,6 +101,7 @@ To configure the SDK, the following has to be done in the `AppDelegate` of the a
         [builder setMobileEngageApplicationCode:<applicationCode: NSString>];
         [builder setContactFieldId:<contactFieldId: NSNumber>];
         [builder setMerchantId:<predictMerchantId: NSString>];
+        [builder enableConsoleLogLevels:@[<EMSLogLevel.trace, EMSLogLevel.debug, EMSLogLevel.info, EMSLogLevel.warn, EMSLogLevel.error, EMSLogLevel.basic>]];
     }];
     [Emarsys setupWithConfig:config];
 
@@ -110,6 +115,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
         builder.setMobileEngageApplicationCode(<applicationCode: String>)
         builder.setContactFieldId(<contactFieldId: Number>)
         builder.setMerchantId(<predictMerchantId: String>)
+        builder.enableConsoleLogLevels([<EMSLogLevel.trace, EMSLogLevel.debug, EMSLogLevel.info, EMSLogLevel.warn, EMSLogLevel.error, EMSLogLevel.basic>])
     }
     Emarsys.setup(with: config)
 
