@@ -4,8 +4,9 @@
 - [1. First steps](#1-first-steps)
     - [1.1 Initialization](#11-initialization)
     - [1.2 setContact](#12-setcontact)
-    - [1.3 clearContact](#13-clearcontact)
-    - [1.4 trackCustomEvent](#14-trackcustomevent)
+    - [1.3 setAuthenticatedContact](#13-setauthenticatedcontact)
+    - [1.4 clearContact](#13-clearcontact)
+    - [1.5 trackCustomEvent](#14-trackcustomevent)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
     - [2.2 pushToken](#22-pushtoken)
@@ -124,7 +125,9 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 #### 1.2 setContact
-After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`. Without setContact all events will be tracked as anonymous usage using anonymous contacts for Mobile Engage and will rely on visitor cookies in case of Predict.
+After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`.
+
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required.
 ###### Objective-C
 ```objectivec
 [Emarsys setContactWithContactFieldValue:<contactFieldValue: NSString>
@@ -136,7 +139,30 @@ After application setup is finished, you can use `setContact` method to identify
 Emarsys.setContactWithContactFieldValue(<contactFieldValue: String>) { error in
 }
 ```
-#### 1.3 clearContact
+
+#### 1.3 setAuthenticatedContact
+
+> __`Note`__
+>  
+> At the current time Predict does not support authenticating users with Open ID Connect, identifying a contact with `setAuthenticatedContact` will disable the usage of Predict features!
+
+After the application setup is finished, you can use `setAuthenticatedContact` method to identify the user with an `openIdToken`. 
+
+More information about Open ID Connect can be found [here](https://github.com/emartech/android-emarsys-sdk/wiki/Open-Id-Authentication).
+
+Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict. Please note that `openIdToken` parameter is required, but the [CompletionListener](#32-completionlistener) is optional.
+
+###### Objective-C
+```objectivec
+[Emarsys setAuthenticatedContactWithIdToken:<idToken: NSString>
+                         completionBlock:^(NSError *error) {
+                         }];
+```
+###### Swift
+```swift
+Emarsys.setAuthenticatedContactWithIdToken(<idToken: String>) { error in
+}
+#### 1.4 clearContact
 When the user signs out, the `clearContact` method should be used:
 > __`Note`__
 >
@@ -151,7 +177,7 @@ When the user signs out, the `clearContact` method should be used:
 Emarsys.clearContact { error in
 }
 ```
-#### 1.4 trackCustomEvent
+#### 1.5 trackCustomEvent
 If you want to track custom events, the `trackCustomEvent` method should be used, where the `eventName` parameter is required, but the other attributes are optional.
 ###### Objective-C
 ```objectivec
