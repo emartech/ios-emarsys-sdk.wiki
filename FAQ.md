@@ -1,5 +1,5 @@
 #### Contents
-- [Does Emarsys SDK share hardware id across different applications running on the same device?](#does-Emarsys-SDK-share-hardware-id-across-different-applications-running-on-the-same-device?)
+- [Does Emarsys SDK share hardware id across different applications running on the same device?](https://github.com/emartech/ios-emarsys-sdk/wiki/FAQ#does-Emarsys-SDK-share-hardware-id-across-different-applications-running-on-the-same-device?)
 - [Which version of the iOS platform is supported by the SDK?](#which-version-of-the-iOS-platform-is-supported-by-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
