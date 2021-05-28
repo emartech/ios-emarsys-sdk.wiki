@@ -5,7 +5,7 @@
     - [1.1 Initialization](#11-initialization)
     - [1.2 setContact](#12-setcontact)
     - [1.3 setAuthenticatedContact](#13-setauthenticatedcontact)
-    - [1.4 clearContact](#13-clearcontact)
+    - [1.4 clearContact](#14-clearcontact)
     - [1.5 trackCustomEvent](#14-trackcustomevent)
 - [2. Push](#2-push)
     - [2.1 setPushToken](#21-setpushtoken)
@@ -162,11 +162,12 @@ Without contact identification all tracked events will be linked to an anonymous
 ```swift
 Emarsys.setAuthenticatedContactWithIdToken(<idToken: String>) { error in
 }
+```
 #### 1.4 clearContact
 When the user signs out, the `clearContact` method should be used:
 > __`Note`__
 >
-> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+> You only need to call clearContact when you explicitly want to sign out the contact from Emarsys even if the user isn’t logged in into your application.
 ###### Objective-C
 ```objectivec
 [Emarsys clearContactWithCompletionBlock:^(NSError *error) {
