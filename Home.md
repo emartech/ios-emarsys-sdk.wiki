@@ -711,18 +711,6 @@ The following action types are supported:
 @end
 ```
 
-* Dismiss action
-
-```objectivec
-@interface EMSDismissActionModel : NSObject<EMSActionModelProtocol>
-
-@property(nonatomic, readonly) NSString *id;
-@property(nonatomic, readonly) NSString *title;
-@property(nonatomic, readonly) NSString *type;
-
-@end
-```
-
 The description of the supported actions are available [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Actions "Actions guide").
 
 #### 7.2.1 fetchMessages
