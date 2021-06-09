@@ -654,7 +654,76 @@ Emarsys.inbox.trackNotificationOpen(with: <notification: EMSNotification>) { err
 
 ### 7.2. MessageInbox
 
-User centric inbox solution.
+User centric inbox solution. Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessable.
+
+```objectivec
+@property(nonatomic, strong) NSString *id;
+@property(nonatomic, strong) NSString *campaignId;
+@property(nonatomic, strong, nullable) NSString *collapseId;
+@property(nonatomic, strong) NSString *title;
+@property(nonatomic, strong) NSString *body;
+@property(nonatomic, strong, nullable) NSString *imageUrl;
+@property(nonatomic, strong) NSNumber *receivedAt;
+@property(nonatomic, strong, nullable) NSNumber *updatedAt;
+@property(nonatomic, strong, nullable) NSNumber *expiresAt;
+@property(nonatomic, strong, nullable) NSArray<NSString *> *tags;
+@property(nonatomic, strong, nullable) NSDictionary<NSString *, NSString *> *properties;
+@property(nonatomic, strong, nullable) NSArray<id<EMSActionModelProtocol>> *actions;
+```
+
+The following action types are supported:
+
+* App event action
+```objectivec
+@interface EMSAppEventActionModel : NSObject <EMSActionModelProtocol>
+
+@property(nonatomic, readonly) NSString *id;
+@property(nonatomic, readonly) NSString *title;
+@property(nonatomic, readonly) NSString *type;
+@property(nonatomic, readonly) NSString *name;
+@property(nonatomic, readonly, nullable) NSDictionary<NSString *, id> *payload;
+
+@end
+```
+
+* Custom event action
+```objectivec
+@interface EMSCustomEventActionModel : NSObject <EMSActionModelProtocol>
+
+@property(nonatomic, readonly) NSString *id;
+@property(nonatomic, readonly) NSString *title;
+@property(nonatomic, readonly) NSString *type;
+@property(nonatomic, readonly) NSString *name;
+@property(nonatomic, readonly, nullable) NSDictionary<NSString *, id> *payload;
+
+@end
+```
+* Open External URL action
+
+```objectivec
+@interface EMSOpenExternalUrlActionModel : NSObject <EMSActionModelProtocol>
+
+@property(nonatomic, readonly) NSString *id;
+@property(nonatomic, readonly) NSString *title;
+@property(nonatomic, readonly) NSString *type;
+@property(nonatomic, readonly) NSURL *url;
+
+@end
+```
+
+* Dismiss action
+
+```objectivec
+@interface EMSDismissActionModel : NSObject<EMSActionModelProtocol>
+
+@property(nonatomic, readonly) NSString *id;
+@property(nonatomic, readonly) NSString *title;
+@property(nonatomic, readonly) NSString *type;
+
+@end
+```
+
+The description of the supported actions are available [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Actions "Actions guide").
 
 #### 7.2.1 fetchMessages
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
