@@ -21,8 +21,7 @@ An event is going to contain the following:
 >
 
 #### 1.2 Custom Event
-Custom event type action is useful to trigger an automation or interaction campaign at Emarsys automatically, based on the users interaction instead of calling `trackCustomEvent` manually.
-
+Custom event type action is useful to e.g. trigger an Interactions program at Emarsys automatically based on the users interaction instead of calling `trackCustomEvent` manually.
 
 #### 1.3 Open External URL
 Open External URL is useful to navigate the user out of the application, by opening the specified URL in the default browser of the device. 
