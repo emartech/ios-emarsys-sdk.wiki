@@ -59,6 +59,7 @@
     - [8.3 isEnabled](#83-isenabled)
     - [8.4 setEventHandler](#84-seteventhandler)
     - [8.5 requestAlwaysAuthorization](#85-requestalwaysauthorization)
+    - [8.6 initialEnterTriggerEnabled](#86-initialentertriggerenabled)
 - [9. On Event Action](#9-on-event-action)
     - [9.1 setEventHandler](#91-seteventhandler)
 
@@ -859,6 +860,7 @@ The eventHandler is a callback for a Geofence event.
 Emarsys.geofence.eventHandler = <eventHandler: EMSEventHandler>
 ```
 
+
 #### 8.5 requestAlwaysAuthorization
 The `requestAlwaysAuthorization` method is responsible for asking the required permissions from the user.
 Calling this method is not necessary, if your app already asked the user for the permissions.
@@ -870,6 +872,18 @@ Calling this method is not necessary, if your app already asked the user for the
 ###### Swift
 ```swift
 Emarsys.geofence.requestAlwaysAuthorization()
+```
+
+#### 8.6 initialEnterTriggerEnabled
+When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled and if the device is already inside that geofence
+
+###### Objective-C
+```objectivec
+Emarsys.geofence.initialEnterTriggerEnabled = YES;
+```
+###### Swift
+```swift
+Emarsys.geofence.initialEnterTriggerEnabled = true
 ```
 
 ### 9. On Event Action
