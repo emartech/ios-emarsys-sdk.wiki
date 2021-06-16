@@ -875,7 +875,7 @@ Emarsys.geofence.requestAlwaysAuthorization()
 ```
 
 #### 8.6 initialEnterTriggerEnabled
-When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled and if the device is already inside that geofence
+When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with `Enter` type triggers at the moment when the geofence is enabled if the device is already inside that geofence
 
 ###### Objective-C
 ```objectivec
