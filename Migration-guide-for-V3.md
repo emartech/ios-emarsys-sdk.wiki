@@ -1,0 +1,120 @@
+#### Benefits of migrating to Emarsys SDK 3.0.0
+
+- Cleaner and improved API
+
+- Generalized eventHandlers, Emarsys SDK now uses blocks as eventHandlers instead of protocols, this improves usage from Swift
+
+- Gave more flexibility to the developers by moving the contactFieldId into the setContact call, so it is not needed at the moment of the SDK setup
+
+#### setContactWithContactFieldValue
+
+With Emarsys SDK 3.0.0 we’ve moved the `contactFieldId` from the config to `setContact` call to give more flexibility into the developer’s hand so the developer can decide what the `contactFieldId` is going to be when the contact needs to be identified and not at the setup where it might be an unknown what type of authentication the user might choose. 
+
+This also means that the old `setContactWithContactFieldValue/setContactWithContactFieldValue:completionBlock` methods are not available anymore. To migrate, use the new `setContactWithContactFieldId:contactFieldValue:` method with the `contactFieldId`, like this:
+
+###### Objective-C
+```objectivec
+[Emarsys setContactWithContactFieldId:<contactFieldId: NSNumber>
+                    contactFieldValue:<contactFieldValue: NSString>
+                      completionBlock:^(NSError *error) {
+                      }];
+```
+
+###### Swift
+```swift
+Emarsys.setContactWithContactFieldId(<contactFieldId: NSNumber>, <contactFieldValue: String>) { error in 
+}
+```
+
+#### setAuthenticatedContactWithIdToken
+
+> __`Note`__
+>  
+> This paragraph is only relevant if you are using Open Id Connect!
+
+We generalized namings between the iOS and Android Emarsys SDK. Because of this, setAuthenticatedContactWithIdToken was renamed to setAuthenticatedContactWithOpenIdToken.Please change this in your implementation. Nothing changed besides the renaming in the method.
+
+###### Objective-C
+```objectivec
+[Emarsys setAuthenticatedContactWithOpenIdToken:<openIdToken: NSString>];
+
+[Emarsys setAuthenticatedContactWithOpenIdToken: <openIdToken: NSString>
+                                completionBlock:^(NSError *error) {
+                         }];
+```
+
+###### Swift
+```swift
+Emarsys.setAuthenticatedContactWithOpenIdToken(<idToken: String>)
+Emarsys.setAuthenticatedContactWithOpenIdToken(<idToken: String>) { error in
+}
+```
+
+### Inbox
+
+The Device Centric Inbox solution has been discontinued and removed from the SDK but MessageInbox can be used instead.
+
+### Event-handlers
+
+We had mixed usage of eventHandlersProtocols and blocks previously in Emarsys SDK, but from version 3.0.0 we changed all handlers to blocks, which will improve the usage from Swift.
+
+This means that we removed EMSEventHandler from the SDK completely.
+
+EventHandlers can be set like the following example:
+
+###### Objective-C
+```objectivec
+Emarsys.geofence.eventHandler = ^(NSString *eventName, NSDictionary<NSString *, id> *payload) {
+        
+};
+```
+or
+
+```objectivec
+[Emarsys.geofence setEventHandler:^(NSString *eventName, NSDictionary<NSString *, id> *payload) {
+        
+}];
+```
+
+###### Swift
+```swift
+Emarsys.geofence.eventHandler = { name, payload in
+            
+}
+```
+
+List of changed items:
+
+- Emarsys.push.silentMessageEventHandler
+
+- Emarsys.push.notificationEventHandler
+
+- Emarsys.inapp.eventHandler
+
+- inlineInapp.eventHandler
+
+- Emarsys.geofence.eventHandler
+
+- Emarsys.onEventAction.eventHandler
+
+
+### Retired MEUserNotificationCenterDelegate
+
+From Emarsys SDK 3.0.0 `MEUserNotificationCenterDelegate` is not available anymore on the public `Emarsys` API, everything is handled by `Emarsys.push`.
+
+This means that, setting the delegate of the `UNNotificationCenter` in the `applicationDidFinishLaunching` method changes from `Emarsys.notificationCenterDelegate` to `Emarsys.push`.
+
+In case you need to use another `UNUserNotificationCenterDelegate` solution, you can set that as a delegate to our `Emarsys.push`.delegate and we call the methods of the delegate when our delegate methods were called.
+
+### Predict
+
+#### trackCartWithCartItems
+
+cartItems parameter name has been simplified to items.
+
+- (void)trackCartWithCartItems:(NSArray<id <EMSCartItemProtocol>> *)cartItems;
+
+--->
+
+- (void)trackCartWithCartItems:(NSArray<id <EMSCartItemProtocol>> *)items;
+
