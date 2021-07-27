@@ -22,7 +22,8 @@ This also means that the old `setContactWithContactFieldValue/setContactWithCont
 
 ###### Swift
 ```swift
-Emarsys.setContactWithContactFieldId(<contactFieldId: NSNumber>, <contactFieldValue: String>) { error in 
+Emarsys.setContact(<contactFieldId: NSNumber>, <contactFieldValue: String>) { error in 
+
 }
 ```
 
@@ -45,8 +46,8 @@ We generalized namings between the iOS and Android Emarsys SDK. Because of this,
 
 ###### Swift
 ```swift
-Emarsys.setAuthenticatedContactWithOpenIdToken(<idToken: String>)
-Emarsys.setAuthenticatedContactWithOpenIdToken(<idToken: String>) { error in
+Emarsys.setAuthenticatedContact(<contactFieldId: NSNumber>, <openIdToken: String>)
+Emarsys.setAuthenticatedContact(<contactFieldId: NSNumber>, <openIdToken: String>) { error in
 }
 ```
 
