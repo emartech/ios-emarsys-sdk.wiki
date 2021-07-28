@@ -19,8 +19,7 @@ For this to work, some additional steps are required.
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder *builder) {
         [builder setMobileEngageApplicationCode:<applicationCode: NSString>];
-        [builder setContactFieldId:<contactFieldId: NSNumber>];
-        [builder setMerchantId:<predictMerchantId: NSString>];
+        [builder setMerchantId:<merchantId: NSString>];
         [builder setSharedKeychainAccessGroup:<sharedKeychainAccessGroup: NSString>];
     }];
     [Emarsys setupWithConfig:config];
@@ -33,8 +32,7 @@ For this to work, some additional steps are required.
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
     let config = EMSConfig.make { builder in
         builder.setMobileEngageApplicationCode(<applicationCode: String>)
-        builder.setContactFieldId(<contactFieldId: Number>)
-        builder.setMerchantId(<predictMerchantId: String>)
+        builder.setMerchantId(<merchantId: String>)
         builder.sharedKeychainAccessGroup(<sharedKeychainAccessGroup: String>)
     }
     Emarsys.setup(with: config)

@@ -69,22 +69,34 @@ Expanded|Title is 1 line and it’s truncated if too long. If the body is very l
 
 ##### 7. Set an EventHandler for Notifications
 In order to react to an event, triggered by a push notification message, you have the following options:
-  * If you integrate the Emarsys SDK with the EMSAppDelegate, you just have to override the handleEvent method.
-  * Otherwise, you need to implement the EMSEventHandler protocol in your AppDelegate.
-
-##### 8. Use other UNUserNotificationCenterDelegate
-In case you need to use other `UNUserNotificationCenterDelegate` solution, you can set that as a delegate to our `Emarsys.notificationCenterDelegate` and we call the methods of the delegate when our delegate methods were called.
-
-##### 9. Use `EMSNotificationInformationDelegate`
-In case you need information about the received message, you can set your `EMSNotificationInformationDelegate` implementation as a delegate to our `Emarsys.notificationCenterDelegate` and we will call the method of the delegate with a `NotificationInformation` object.
-
-###### Objective-C
+  * If you integrate the Emarsys SDK with the EMSAppDelegate, you just have to set the eventHandlerBlock on EMSAppDelegate.
+  * Otherwise, you need to set an EMSEventHandlerBlock on `Emarsys.push`.
+  
+  ###### Objective-C
 ```objectivec
-Emarsys.notificationCenterDelegate.notificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>;
+Emarsys.push.notificationEventHandler = ^(NSString *eventName, NSDictionary<NSString *, id> *payload) {
+        
+    };
 ```
 ###### Swift
 ```swift
-Emarsys.notificationCenterDelegate.notificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>
+Emarsys.push.notificationEventHandler = { eventName, payload in                
+}
+```
+
+##### 8. Use other UNUserNotificationCenterDelegate
+In case you need to use other `UNUserNotificationCenterDelegate` solution, you can set that as a delegate to our `Emarsys.push.delegate` and we call the methods of the delegate when our delegate methods were called.
+
+##### 9. Use `EMSNotificationInformationBlock`
+In case you need information about the received message, you can set your `EMSNotificationInformationBlock` implementation as a delegate to our `Emarsys.push.notificationInformationBlock` and we will call the block with a `NotificationInformation` object.
+
+###### Objective-C
+```objectivec
+Emarsys.push.notificationInformationBlock = <Your EMSSilentNotificationInformationBlock>;
+```
+###### Swift
+```swift
+Emarsys.push.notificationInformationBlock = <Your EMSSilentNotificationInformationBlock>
 ```
 
 ##### 10. That's it. If you are stuck anywhere, just check our [sample application](https://github.com/emartech/ios-emarsys-sdk/tree/master/Emarsys%20Sample "iOS Sample application").

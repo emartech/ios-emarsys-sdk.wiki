@@ -57,7 +57,7 @@ Emarsys SDK now provides a solution for `applicationCode` and `merchantId` chang
 ```
 ###### Swift
 ```swift
-Emarsys.config.changeApplicationCode(applicationCodeValue.text) { error in
+Emarsys.config.changeApplicationCode(applicationCode: applicationCodeValue.text) { error in
             if error != nil {
                 print("\(error)")
             }
@@ -141,27 +141,27 @@ Provides what is the actual `hardwareId` used by the SDK.
 ```
 ###### Swift
 ```swift
-Emarsys.config.hardwareId
+Emarsys.config.hardwareId()
 ```
-#### language
+#### languageCode
 Provides what is the actual `language` of the application.
 ###### Objective-C
 ```objectivec
-[Emarsys.config language];
+[Emarsys.config languageCode];
 ```
 ###### Swift
 ```swift
-Emarsys.config.language
+Emarsys.config.languageCode()
 ```
-#### notificationSettings
+#### pushSettings
 Provides what is the actual `notificationSettings` set for the application.
 ###### Objective-C
 ```objectivec
-[Emarsys.config notificationSettings];
+[Emarsys.config pushSettings];
 ```
 ###### Swift
 ```swift
-Emarsys.config.notificationSettings
+Emarsys.config.pushSettings()
 ```
 #### sdkVersion
 Provides the actual `sdkVersion`
@@ -171,5 +171,5 @@ Provides the actual `sdkVersion`
 ```
 ###### Swift
 ```swift
-Emarsys.config.sdkVersion
+Emarsys.config.sdkVersion()
 ```

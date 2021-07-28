@@ -118,13 +118,7 @@ MobileEngage.appLogin(contactFieldId, contactFieldvalue)
 ```
 ↓
 ```swift
-let config = EMSConfig.make { builder in
-  ...
-  builder.setContactFieldId(contactFieldId)
-  ...
-}
-
-Emarsys.setContactWithContactFieldValue(contactFieldValue)
+Emarsys.setContact(<contactFieldId: String>, <contactFieldValue: String>)
 ```
 
 ### appLogout

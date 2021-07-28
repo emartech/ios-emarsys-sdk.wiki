@@ -37,10 +37,12 @@ We generalized namings between the iOS and Android Emarsys SDK. Because of this,
 
 ###### Objective-C
 ```objectivec
-[Emarsys setAuthenticatedContactWithOpenIdToken:<openIdToken: NSString>];
+[Emarsys setAuthenticatedContactWithContactFieldId:<contactFieldId: NSNumber>
+                                       openIdToken:<openIdToken: NSString>];
 
-[Emarsys setAuthenticatedContactWithOpenIdToken: <openIdToken: NSString>
-                                completionBlock:^(NSError *error) {
+[Emarsys setAuthenticatedContactWithContactFieldId:<contactFieldId: NSNumber>
+                                       openIdToken:<openIdToken: NSString>
+                                   completionBlock:^(NSError *error) {
                          }];
 ```
 

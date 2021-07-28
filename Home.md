@@ -45,14 +45,10 @@
 - [5. DeepLink](#5-deeplink)
 - [6. ApplicationCode and merchantId change](#6-ApplicationCode-and-merchantId-change)
 - [7. Inbox](#7-inbox)
-    - [7.1 Device Centric Inbox](#71-device-centric-inbox)
-        - [7.1.1 fetchNotifications](#711-fetchnotifications)
-        - [7.1.2 resetBadgeCount](#712-resetbadgecount)
-        - [7.1.3 trackNotificationOpen](#713-tracknotificationopen)
-    - [7.2 MessageInbox](#72-messageinbox)
-        - [7.2.1 fetchMessages](#721-fetchmessages)
-        - [7.2.2 addTag](#722-addtag)
-        - [7.2.3 removeTag](#723-removeTag)
+    - [7.1 MessageInbox](#71-messageinbox)
+        - [7.1.1 fetchMessages](#711-fetchmessages)
+        - [7.1.2 addTag](#712-addtag)
+        - [7.1.3 removeTag](#713-removeTag)
 - [8. Geofence](#8-geofence)
     - [8.1 enable](#81-enable)
     - [8.2 disable](#82-disable)
@@ -120,7 +116,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
         builder.setMerchantId(<predictMerchantId: String>)
         builder.enableConsoleLogLevels([<EMSLogLevel.trace, EMSLogLevel.debug, EMSLogLevel.info, EMSLogLevel.warn, EMSLogLevel.error, EMSLogLevel.basic>])
     }
-    Emarsys.setup(with: config)
+    Emarsys.setup(config: config)
 
     return true
 }
@@ -131,13 +127,14 @@ After application setup is finished, you can use `setContact` method to identify
 Without contact identification all tracked events will be linked to an anonymous contact in Mobile Engage and will rely on visitor cookies in case of Predict.
 ###### Objective-C
 ```objectivec
-[Emarsys setContactWithContactFieldValue:<contactFieldValue: NSString>
+[Emarsys setContactWithContactFieldId:<contactFieldId: NSNumber>
+                    contactFieldValue:<contactFieldValue: NSString>
                          completionBlock:^(NSError *error) {
                          }];
 ```
 ###### Swift
 ```swift
-Emarsys.setContactWithContactFieldValue(<contactFieldValue: String>) { error in
+Emarsys.setContact(<contactFieldId:NSNumber>, <contactFieldValue: String>) { error in
 }
 ```
 
@@ -155,13 +152,14 @@ Without contact identification all tracked events will be linked to an anonymous
 
 ###### Objective-C
 ```objectivec
-[Emarsys setAuthenticatedContactWithIdToken:<idToken: NSString>
-                         completionBlock:^(NSError *error) {
+[Emarsys setAuthenticatedContactWithContactFieldId:<contactFieldId: NSNumber>
+                                       openIdToken:<openIdToken: NSString>
+                                   completionBlock:^(NSError *error) {
                          }];
 ```
 ###### Swift
 ```swift
-Emarsys.setAuthenticatedContactWithIdToken(<idToken: String>) { error in
+Emarsys.setAuthenticatedContact(<contactFieldId: NSNumber>, <openIdToken: String>) { error in
 }
 ```
 #### 1.4 clearContact
@@ -183,14 +181,14 @@ Emarsys.clearContact { error in
 If you want to track custom events, the `trackCustomEvent` method should be used, where the `eventName` parameter is required, but the other attributes are optional.
 ###### Objective-C
 ```objectivec
-[Emarsys trackCustomEventWithName:<eventName: String>
-                  eventAttributes:<eventAttributes: NSDictionary<String, String>
+[Emarsys trackCustomEventWithName:<eventName: NSString>
+                  eventAttributes:<eventAttributes: NSDictionary<NSString, NSString>
                   completionBlock:^(NSError *error) {
                   }];
 ```
 ###### Swift
 ```swift
-Emarsys.trackCustomEvent(withName: <eventName: String>, eventAttributes: <eventAttributes: NSDictionary<String, String>) { error in
+Emarsys.trackCustomEvent(<eventName: String>, eventAttributes: <eventAttributes: NSDictionary<String, String>) { error in
 }
 ```
 ### 2. Push
@@ -207,7 +205,7 @@ The `pushToken` has to be set when it arrives:
 ###### Swift
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-    Emarsys.push.setPushToken(deviceToken) { error in
+    Emarsys.push.setPushToken(<pushToken: Data>) { error in
     }
 }
 ```
@@ -349,7 +347,7 @@ EMSInlineInAppView *inappView = [[EMSInlineInAppView alloc] initWithFrame:<frame
 ###### Swift
 ```swift
 let inlineInApp = EMSInlineInAppView(<frame: CGRect>)
-inlineInApp.loadInApp(withViewId: "view-id")        
+inlineInApp.loadInApp(<viewId: String>)        
 ```
 ##### 3.2.2 eventHandler
 In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
@@ -409,22 +407,22 @@ When you want to track the cart items in the basket you can call the `trackCart`
 that can be used in your application for your own CartItems and then simply use the same items with the SDK.
 ###### Objective-C
 ```objectivec
-[Emarsys.predict trackCartWithCartItems:<cartItems: NSArray<EMSCartItem *> *>];
+[Emarsys.predict trackCartWithCartItems:<items: NSArray<EMSCartItem *> *>];
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackCart(withCartItems: <cartItems: Array<EMSCartItem>>)
+Emarsys.predict.trackCart(<items: Array<EMSCartItem>>)
 ```
 #### 4.3 trackPurchase
 To report a purchase event you should call `trackPurchase` with the items purchased and with an `orderId`.
 ###### Objective-C
 ```objectivec
 [Emarsys.predict trackPurchaseWithOrderId:<orderId: NSString>
-                                    items:<cartItems: NSArray<EMSCartItem *> *>];
+                                    items:<items: NSArray<EMSCartItem *> *>];
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackPurchase(withOrderId: <orderId: String>, items: <cartItems: Array<EMSCartItem>>)
+Emarsys.predict.trackPurchase(<orderId: String>, <items: Array<EMSCartItem>>)
 ```
 #### 4.4 trackItemView
 If an item was viewed use the `trackItemView` method with an `itemId`.
@@ -434,7 +432,7 @@ If an item was viewed use the `trackItemView` method with an `itemId`.
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackItemView(withItemId: <itemId: String>)
+Emarsys.predict.trackItemView(itemId: <itemId: String>)
 ```
 #### 4.5 trackCategoryView
 When the user navigates between the categories you should call `trackCategoryView` in every navigation. Be aware to send `categoryPath`
@@ -445,7 +443,7 @@ in the required format. Please visit [Predict's documentation](https://dev.emars
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackCategoryView(withCategoryPath:<categoryPath: String>)
+Emarsys.predict.trackCategoryView(<categoryPath: String>)
 ```
 #### 4.6 trackSearchTerm
 To report search terms entered by the contact use `trackSearchTerm` method.
@@ -455,7 +453,7 @@ To report search terms entered by the contact use `trackSearchTerm` method.
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackSearch(withSearchTerm: <searchTerm: String>)
+Emarsys.predict.trackSearch(<searchTerm: String>)
 ```
 #### 4.7 trackTag
 To track custom tags, use the `trackTag` method, where the `eventName` parameter is required, but the `attributes` is optional.
@@ -466,7 +464,7 @@ To track custom tags, use the `trackTag` method, where the `eventName` parameter
 ```
 ###### Swift
 ```swift
-Emarsys.predict.trackTag(<tag: String>, withAttributes: <attributes: [String: String]?>)
+Emarsys.predict.trackTag(<tag: String>, <attributes: [String: String]?>)
 ```
 #### 4.8 recommendProducts
 With the Emarsys SDK you can ask for `product recommendations` based on different recommendation `logics`.
@@ -529,7 +527,7 @@ The SDK is going to retrieve recommended `products` via it's `productsBlock`
 ```
 ###### Swift
 ```swift
-Emarsys.predict.recommendProducts(with: EMSLogic.search(withSearchTerm: "shirt"), filters: [EMSRecommendationFilter.excludeFilter(withField: "category", isValue: "women")], limit: 10) { products, error in
+Emarsys.predict.recommendProducts(logic: EMSLogic.search(searchTerm: "shirt"), filters: [EMSRecommendationFilter.excludeFilter(withField: "category", isValue: "women")], limit: 10) { products, error in
             if let products = products {
                 for product in products {
                     print("\(product)")
@@ -579,7 +577,7 @@ continueUserActivity:(NSUserActivity *)userActivity
 ###### Swift
 ```swift
 func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([Any]?) -> Void) -> Bool {
-    return Emarsys.trackDeepLink(with: userActivity, sourceHandler: { url in
+    return Emarsys.trackDeepLink(userActivity: userActivity, sourceHandler: { url in
         if let source = url {
             print(source)
         }
@@ -599,60 +597,7 @@ Emarsys SDK provides a solution for applicationCode and merchantId change in a c
 
 ### 7. Inbox
 
-### 7.1 Device Centric Inbox
-> __`To Be Deprecated`__
-> Please be aware that the Device Centric Inbox feature is planned to be deprecated soon therefore it should not be included in any SDK integration.
-
-#### 7.1.1 fetchNotifications
-In order to receive the inbox content, you can use the `fetchNotifications` method.
-###### Objective-C
-```objectivec
-[Emarsys.inbox fetchNotificationsWithResultBlock:^(EMSNotificationInboxStatus *inboxStatus, NSError *error) {
-    if (error) {
-        NSLog(error);
-    } else {
-        NSLog(inboxStatus.notifications);
-        NSLog(inboxStatus.badgeCount);
-    }
-}];
-```
-###### Swift
-```swift
-Emarsys.inbox.fetchNotifications { status, error in
-    if let error = error {
-        print(error as Any)
-    } else if let status = status {
-        print("Notifications: \(status.notifications) badgeCount: \(status.badgeCount)")
-    }
-}
-```
-#### 7.1.2 resetBadgeCount
-When your user opened the application inbox, you might want to reset the unread count (badge). To do so, you can use the `resetBadgeCount` method.
-###### Objective-C
-```objectivec
-[Emarsys.inbox resetBadgeCountWithCompletionBlock:^(NSError *error) {
-}];
-```
-###### Swift
-```swift
-Emarsys.inbox.resetBadgeCount { error in
-}
-```
-#### 7.1.3 trackNotificationOpen
-To track the notification opens in inbox, use the following `trackNotificationOpen` method.
-###### Objective-C
-```objectivec
-[Emarsys.inbox trackNotificationOpenWithNotification:<notification: EMSNotification>
-                                     completionBlock:^(NSError *error) {
-}];
-```
-###### Swift
-```swift
-Emarsys.inbox.trackNotificationOpen(with: <notification: EMSNotification>) { error in
-}
-```
-
-### 7.2. MessageInbox
+### 7.1. MessageInbox
 
 User centric inbox solution. Emarsys SDK provides a `Message` named model class to make `MessageInbox` information easily accessable.
 
@@ -713,7 +658,7 @@ The following action types are supported:
 
 The description of the supported actions are available [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Actions "Actions guide").
 
-#### 7.2.1 fetchMessages
+#### 7.1.1 fetchMessages
 In order to receive the messageInbox content, you can use the `fetchMessages` method.
 ###### Objective-C
 ```objectivec
@@ -736,7 +681,7 @@ Emarsys.messageInbox.fetchMessages { inboxResult, error in
 }
 ```
 
-#### 7.2.2 addTag
+#### 7.1.2 addTag
 To label a message with a tag, you can use `addTag` method. (for example: "READ", "SEEN" etc)
 ###### Objective-C
 ```objectivec
@@ -750,14 +695,14 @@ To label a message with a tag, you can use `addTag` method. (for example: "READ"
 ```
 ###### Swift
 ```swift
-Emarsys.messageInbox.addTag(<tag: String>, forMessage:<messageId: String>) { error in
+Emarsys.messageInbox.addTag(<tag: String>, <messageId: String>) { error in
     if let error = error {
         print("Error: \(error.localizedDescription)")
     }
 }
 ```
 
-#### 7.2.3 removeTag
+#### 7.1.3 removeTag
 To remove a label from a message, you can use `removeTag` method.
 ###### Objective-C
 ```objectivec
@@ -771,7 +716,7 @@ To remove a label from a message, you can use `removeTag` method.
 ```
 ###### Swift
 ```swift
-Emarsys.messageInbox.remove(<tag: String>, fromMessage: <messageId: String>) { error in
+Emarsys.messageInbox.remove(<tag: String>, <messageId: String>) { error in
     if let error = error {
         print("Error: \(error.localizedDescription)")
     }
