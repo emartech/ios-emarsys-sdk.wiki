@@ -52,6 +52,26 @@ Emarsys.setAuthenticatedContact(<contactFieldId: NSNumber>, <openIdToken: String
 Emarsys.setAuthenticatedContact(<contactFieldId: NSNumber>, <openIdToken: String>) { error in
 }
 ```
+#### changeApplicationCode
+
+> __`Note`__
+>  
+> `changeApplicationCode:contactFieldId` and `changeApplicationCode:contactFieldId:completionBlock` method has been removed
+
+We simplified the `changeApplicationCode` by removing the methods with the `contactFieldId`. `contactFieldId` is now part of the `setContact`.
+
+###### Objective-C
+```objectivec
+
+[Emarsys.config changeApplicationCode:<applicationCode: NSString>
+                      completionBlock:^(NSError *error) {
+                      }];
+```
+###### Swift
+```swift
+Emarsys.config.changeApplicationCode(<applicationCode: String>) { error in            
+}
+```
 
 ### Inbox
 
