@@ -3,6 +3,7 @@
 - [Which version of the iOS platform is supported by the SDK?](#which-version-of-the-iOS-platform-is-supported-by-the-SDK)
 - [Which version of the SDK do we support?](#which-version-of-the-SDK-do-we-support)
 - [Can the Emarsys Mobile SDK be integrated with React Native apps?](#can-the-Emarsys-Mobile-SDK-be-integrated-with-React-Native-apps)
+- [Can the Emarsys SDK be integrated with Flutter apps?](#can-the-Emarsys-SDK-be-integrated-with-Flutter-apps)
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/ios-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
 
@@ -20,6 +21,9 @@ We only offer support for the latest version of the SDK. If you run an earlier v
 #### Can the Emarsys Mobile SDK be integrated with React Native apps?
 
 As React Native gives good support for building wrappers around platform native SDKs, using our Emarsys Mobile SDK in this way is doable, and we have an example repository [here](https://github.com/emartech/react-native-emarsys-sdk) but we can not currently offer help to debug problems specific to using the Emarsys Mobile SDK in React Native applications.
+
+#### Can the Emarsys SDK be integrated with Flutter apps?
+We offer a [plug-in](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement) to use the Emarsys SDK from a Flutter application.
 
 #### What happens with the SDK events when the device is offline?
 
