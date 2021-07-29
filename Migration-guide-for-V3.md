@@ -134,10 +134,29 @@ In case you need to use another `UNUserNotificationCenterDelegate` solution, y
 #### trackCartWithCartItems
 
 cartItems parameter name has been simplified to items.
-
+###### Objective-C
+```objectivec
 - (void)trackCartWithCartItems:(NSArray<id <EMSCartItemProtocol>> *)cartItems;
 
 --->
 
 - (void)trackCartWithCartItems:(NSArray<id <EMSCartItemProtocol>> *)items;
+```
 
+
+### API method changes
+We renamed most of our methods on our Swift API to improve the usage of the SDK. XCode can fix most of the changes, but these 2 cases need extra work.
+###### Swift
+```swift
+Emarsys.trackCustomEvent(<withName: String>, <eventAttributes: [String:String]?>) { error in
+}
+--->
+Emarsys.trackCustomEvent(<eventName: String>, <eventAttributes: [String:String]?>) { error in
+}
+
+
+Emarsys.predict.trackCategoryView(<withCategoryPath: String>)
+--->
+Emarsys.predict.trackCategory(<categoryPath: String>)
+
+```
