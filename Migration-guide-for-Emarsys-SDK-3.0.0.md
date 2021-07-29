@@ -78,7 +78,7 @@ Emarsys.config.changeApplicationCode(<applicationCode: String>) { error in
 
 ### Inbox
 
-The Device Centric Inbox solution has been discontinued and removed from the SDK but MessageInbox can be used instead.
+The Device Centric Inbox solution has been discontinued and removed from the SDK but [MessageInbox](https://github.com/emartech/ios-emarsys-sdk/wiki#71-messageinbox) can be used instead.
 
 ### Event-handlers
 
