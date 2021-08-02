@@ -14,7 +14,7 @@
     - [2.4 trackMessageOpen](#24-trackmessageopen)
     - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
     - [2.6 handleMessageWithUserInfo](#26-handlemessagewithuserinfo)
-    - [2.7 notificationInformationDelegate](#27-use-emsnotificationinformationdelegate)
+    - [2.7 silentNotificationInformationBlock](#27-use-emssilentnotificationinformationblock)
 - [3. InApp](#3-in-app)
     - [3.1 Overlay In-App](#31-overlay-inapp)
         - [3.1.1 pause](#311-pause)
@@ -98,8 +98,7 @@ Our default console logging is only showing logs when you call an unallowed meth
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     EMSConfig *config = [EMSConfig makeWithBuilder:^(EMSConfigBuilder *builder) {
         [builder setMobileEngageApplicationCode:<applicationCode: NSString>];
-        [builder setContactFieldId:<contactFieldId: NSNumber>];
-        [builder setMerchantId:<predictMerchantId: NSString>];
+        [builder setMerchantId:<merchantId: NSString>];
         [builder enableConsoleLogLevels:@[<EMSLogLevel.trace, EMSLogLevel.debug, EMSLogLevel.info, EMSLogLevel.warn, EMSLogLevel.error, EMSLogLevel.basic>]];
     }];
     [Emarsys setupWithConfig:config];
@@ -112,8 +111,7 @@ Our default console logging is only showing logs when you call an unallowed meth
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
     let config = EMSConfig.make { builder in
         builder.setMobileEngageApplicationCode(<applicationCode: String>)
-        builder.setContactFieldId(<contactFieldId: Number>)
-        builder.setMerchantId(<predictMerchantId: String>)
+        builder.setMerchantId(<merchantId: String>)
         builder.enableConsoleLogLevels([<EMSLogLevel.trace, EMSLogLevel.debug, EMSLogLevel.info, EMSLogLevel.warn, EMSLogLevel.error, EMSLogLevel.basic>])
     }
     Emarsys.setup(config: config)
@@ -252,14 +250,14 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 #### 2.5 setSilentMessageEventHandler
 In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
-The eventHandler is a callback for silent message event.
+The eventHandler is a block/closure for silent message event.
 ###### Objective-C
 ```objectivec
-[Emarsys.push setSilentMessageEventHandler:<silentMessageEventHandler: id<EMSEventHandler>>];
+[Emarsys.push setSilentMessageEventHandler:<silentMessageEventHandler: EMSEventHandlerBlock>];
 ```
 ###### Swift
 ```swift
-Emarsys.push.silentMessageEventHandler = <silentMessageEventHandler: EMSEventHandler>
+Emarsys.push.silentMessageEventHandler = <silentMessageEventHandler: EMSEventHandlerBlock>
 ```
 
 #### 2.6 handleMessageWithUserInfo
@@ -281,16 +279,19 @@ override func application(_ application: UIApplication, didReceiveRemoteNotifica
     }
 ```
 
-#### 2.7. Use `EMSNotificationInformationDelegate`
-In case you need information about the received message, you can set your `EMSNotificationInformationDelegate` implementation as a delegate to our `Emarsys.push` and we will call the method of the delegate with a `NotificationInformation` object.
+#### 2.7. Use `EMSSilentNotificationInformationBlock`
+In case you need information about the received message, you can set your `EMSSilentNotificationInformationBlock` to our `Emarsys.push` and we will call it with a `NotificationInformation` object.
 
 ###### Objective-C
 ```objectivec
-Emarsys.push.silentNotificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>;
+[Emarsys.push setNotificationInformationBlock:^(EMSNotificationInformation * _Nonnull notificationInformation) {
+        
+}];
 ```
 ###### Swift
 ```swift
-Emarsys.push.silentNotificationInformationDelegate = <Your EMSNotificationInformationDelegate implementation>
+Emarsys.push.silentNotificationInformationBlock = { notificationInformation in 
+}
 ```
 
 ### 3. In-App
@@ -318,14 +319,14 @@ Emarsys.inApp.resume()
 ```
 ##### 3.1.3 setEventHandler
 In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
-The eventHandler is a callback for an In-App message event.
+The eventHandler is a block/closure for an In-App message event.
 ###### Objective-C
 ```objectivec
-[Emarsys.inApp setEventHandler:<eventHandler: id<EMSEventHandler>>];
+[Emarsys.inApp setEventHandler:<eventHandler: <EMSEventHandlerBlock>];
 ```
 ###### Swift
 ```swift
-Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandler>
+Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandlerBlock>
 ```
 #### 3.2 Inline In-App
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
@@ -351,7 +352,7 @@ inlineInApp.loadInApp(<viewId: String>)
 ```
 ##### 3.2.2 eventHandler
 In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
-The eventHandler is a callback for an In-App message event.
+The eventHandler is a block/closure for an In-App message event.
 
 ###### Objective-C
 ```objectivec
@@ -795,14 +796,14 @@ Emarsys.geofence.isEnabled()
 
 #### 8.4 setEventHandler
 In order to react to an event triggered by a geofence, you can register for it using the `setEventHandler` method.
-The eventHandler is a callback for a Geofence event.
+The eventHandler is a block/closure for a Geofence event.
 ###### Objective-C
 ```objectivec
-[Emarsys.geofence setEventHandler:<eventHandler: id<EMSEventHandler>>];
+[Emarsys.geofence setEventHandler:<eventHandler: id<EMSEventHandlerBlock>>];
 ```
 ###### Swift
 ```swift
-Emarsys.geofence.eventHandler = <eventHandler: EMSEventHandler>
+Emarsys.geofence.eventHandler = <eventHandler: EMSEventHandlerBlock>
 ```
 
 
@@ -841,10 +842,10 @@ For this to work an eventHandler should be set up in the SDK.
 
 ###### Objective-C
 ```objectivec
-[Emarsys.onEventAction setEventHandler:id<EMSEventHandler>];
+[Emarsys.onEventAction setEventHandler:id<EMSEventHandlerBlock>];
 ```
 ###### Swift
 ```swift
-Emarsys.onEventAction.eventHandler = <eventHandler: EMSEventHandler>
+Emarsys.onEventAction.eventHandler = <eventHandler: EMSEventHandlerBlock>
 ```
 
