@@ -13,8 +13,9 @@
     - [2.3 clearPushToken](#23-clearpushtoken)
     - [2.4 trackMessageOpen](#24-trackmessageopen)
     - [2.5 setSilentMessageEventHandler](#25-setsilentmessageeventhandler)
-    - [2.6 handleMessageWithUserInfo](#26-handlemessagewithuserinfo)
-    - [2.7 silentNotificationInformationBlock](#27-use-emssilentnotificationinformationblock)
+    - [2.6 setNotificationEventHandler](#26-setnotificationeventhandler)
+    - [2.7 handleMessageWithUserInfo](#27-handlemessagewithuserinfo)
+    - [2.8 silentNotificationInformationBlock](#28-use-emssilentnotificationinformationblock)
 - [3. InApp](#3-in-app)
     - [3.1 Overlay In-App](#31-overlay-inapp)
         - [3.1.1 pause](#311-pause)
@@ -248,7 +249,19 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 }
 ```
 
-#### 2.5 setSilentMessageEventHandler
+#### 2.5 setNotificationEventHandler
+In order to react to an event triggered from the push message, you can register for it using the `setNotificationEventHandler` method.
+The eventHandler is a block/closure for a push message event.
+###### Objective-C
+```objectivec
+[Emarsys.push setNotificationEventHandler:<notificationEventHandler: EMSEventHandlerBlock>];
+```
+###### Swift
+```swift
+Emarsys.push.notificationEventHandler = <notificationEventHandler: EMSEventHandlerBlock>
+```
+
+#### 2.6 setSilentMessageEventHandler
 In order to react to an event triggered from the silent message, you can register for it using the `setSilentMessageEventHandler` method.
 The eventHandler is a block/closure for silent message event.
 ###### Objective-C
