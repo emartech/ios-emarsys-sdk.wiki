@@ -6,6 +6,7 @@
 - [Can the Emarsys SDK be integrated with Flutter apps?](#can-the-Emarsys-SDK-be-integrated-with-Flutter-apps)
 - [What happens with the SDK events when the device is offline?](#What-happens-with-the-SDK-events-when-the-device-is-offline)
 - [What data is collected automatically by the Emarsys SDK?](https://github.com/emartech/ios-emarsys-sdk/wiki/FAQ#what-data-is-collected-automatically-by-the-emarsys-sdk)
+- [What data is stored on the device by the Emarsys SDK](https://github.com/emartech/android-emarsys-sdk/wiki/FAQ#what-data-is-stored-on-the-device-by-the-emarsys-sdk)
 
 #### Does Emarsys SDK share hardware id across different applications running on the same device?
 If an app from vendor A including the Emarsys SDK is installed on a device and later a 2nd app from vendor B is installed on the same device, Emarsys SDK will generate two different hardware ids for the two applications. The only way to share the same Emarsys SDK hardware id across two different applications is if the app belongs to the same vendor and the app developer decides to do so and properly [configures a Shared Keychain Access Group](https://github.com/emartech/ios-emarsys-sdk/wiki/Shared-Hardware-Id) when setting up the Emarsys SDK.
@@ -31,3 +32,38 @@ Emarsys SDK features an offline queue. All SDK events including e.g. logins, log
 
 #### What data is collected automatically by the Emarsys SDK?
 Please find it [here](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK)
+
+### What data is stored on the device by the Emarsys SDK?
+
+URLSs of the Emarsys Mobile Engage back-end services:
+
+* EVENT_SERVICE_URL
+* CLIENT_SERVICE_URL
+* MESSAGE_INBOX_SERVICE_URL
+* DEEPLINK_SERVICE_URL
+* PREDICT_SERVICE_URL
+
+The required tokens for the communication with the Emarsys Mobile Engage back-end services:
+
+* CONTACT_TOKEN
+* CLIENT_STATE
+* REFRESH_TOKEN
+
+For the custom event tracking:
+
+* DEVICE_EVENT_STATE
+
+Geofence information:
+
+* GEOFENCE_ENABLED
+* GEOFENCE_INITIAL_ENTER_TRIGGER
+
+Push token:
+
+* PUSH_TOKEN
+
+Hardware details:
+
+*DEVICE_INFO
+
+If [verboseConsoleLogging](https://github.com/emartech/android-emarsys-sdk/wiki#17-enableverboseconsolelogging) is enabled then all this information is printed out to the console after the setup of the Emarsys SDK.
