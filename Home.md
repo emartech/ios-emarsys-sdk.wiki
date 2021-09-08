@@ -20,7 +20,8 @@
     - [3.1 Overlay In-App](#31-overlay-inapp)
         - [3.1.1 pause](#311-pause)
         - [3.1.2 resume](#312-resume)
-        - [3.1.3 setEventHandler](#313-seteventhandler)
+        - [3.1.3 isPaused](#313-ispaused)
+        - [3.1.4 setEventHandler](#314-seteventhandler)
     - [3.2 Inline In-App](#32-inline-in-app)
         - [3.2.1 Implementation](#321-implementation)
         - [3.2.2 loadInAppWithViewId](#322-loadInAppWithViewId)
@@ -330,7 +331,16 @@ In order to show In-App messages after being paused, use the `resume` method.
 ```swift
 Emarsys.inApp.resume()
 ```
-##### 3.1.3 setEventHandler
+##### 3.1.3 isPaused
+###### Objective-C
+```objectivec
+BOOL isPaused = [Emarsys.inApp isPaused];
+```
+###### Swift
+```swift
+let isPaused = Emarsys.inApp.isPaused()
+```
+##### 3.1.4 setEventHandler
 In order to react to an event triggered from the In-App message, you can register for it using the `setEventHandler` method.
 The eventHandler is a block/closure for an In-App message event.
 ###### Objective-C
