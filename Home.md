@@ -58,6 +58,7 @@
     - [8.4 setEventHandler](#84-seteventhandler)
     - [8.5 requestAlwaysAuthorization](#85-requestalwaysauthorization)
     - [8.6 initialEnterTriggerEnabled](#86-initialentertriggerenabled)
+    - [8.7 registeredGeofences](#87-registeredgeofences)
 - [9. On Event Action](#9-on-event-action)
     - [9.1 setEventHandler](#91-seteventhandler)
 
@@ -853,6 +854,18 @@ Emarsys.geofence.initialEnterTriggerEnabled = YES;
 ###### Swift
 ```swift
 Emarsys.geofence.initialEnterTriggerEnabled = true
+```
+
+#### 8.7 registeredGeofences
+You can access the registered geofences from the device with `registeredGeofences`.
+
+###### Objective-C
+```objectivec
+NSArray<EMSGeofence *> *registeredGeofences = Emarsys.geofence.registeredGeofences;
+```
+###### Swift
+```swift
+let registeredGeofences = Emarsys.geofence.registeredGeofences
 ```
 
 ### 9. On Event Action
