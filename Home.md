@@ -751,11 +751,16 @@ Emarsys.messageInbox.remove(<tag: String>, <messageId: String>) { error in
 
 ### PILOT VERSION
  
-> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact István Szabó, PM of SDK @ Emarsys.
+> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact your CSM @ Emarsys.
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
 (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action for example a push notification. 
 This requires permission for background locations from the user.
+
+### Currently supported triggers
+The geofence feature has two different trigger types: `ENTER` and `EXIT`.
+* `ENTER` triggers when the user reaches the bounds of the geofence and enters it.
+* `EXIT` triggers when the user reaches the bounds of the geofence and exits it.
 
 > `Note`
 >
