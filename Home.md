@@ -28,6 +28,7 @@
         - [3.2.3 eventHandler](#323-eventHandler)
         - [3.2.4 completionBlock](#324-completionBlock)
         - [3.2.5 closeBlock](#325-closeBlock)
+    - [3.3 Dark mode](#33-dark-mode)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -420,6 +421,11 @@ inlineInApp.closeBlock = {
     ...
 }   
 ```
+
+#### 3.3 Dark mode
+
+The dark mode for overlay and inline inApp messages is working without additional setup.
+
 ### 4. Predict
 
 We won't go into the details to introduce how Predict works, and what its capabilities are, but here we aim to explain the mapping between the Predict commands and our interface.
