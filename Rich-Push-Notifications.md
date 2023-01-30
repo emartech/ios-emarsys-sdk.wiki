@@ -17,10 +17,14 @@ Push notification could show media content and action buttons besides the title 
 
 Mode|Text|Image|
  ------------ | :-----------: | -----------: |
-Notification center collapsed|Title is 1 line and it’s truncated if too long. Body is 4 line and it’s truncated if too long.|The small image preview is shown on the right side. Title is 1 line and it’s truncated if too long. Body is 4 line and it’s truncated if too long.|
-Lockscreen collapsed|Title is 1 line and it’s truncated if too long. Body is 4 line and it’s truncated if too long.|The small image preview is shown on the right side. Title is 1 line and it’s truncated if too long. Body is 4 line and it’s truncated if too long.|
-Floating collapsed|Title is 1 line and it’s truncated if too long. Body is 2 line and it’s truncated if too long.|The small image preview is shown on the right side. Title is 1 line and it’s truncated if too long. Body is 2 line and it’s truncated if too long.|
-Expanded|Title is 1 line and it’s truncated if too long. If the body is very long than it will be scrollable.|The image is shown at the top. Title is 1 line and it’s truncated if too long. If the body is very long than it will be scrollable.|
+Notification center collapsed|Title is 1 line and it’s truncated if too long. Character limit ~ 32. Body is 4 line and it’s truncated if too long. Character limit ~ 175 without picture.|The small image preview is shown on the right side. Title: 1 line and it’s truncated if too long. Character limit ~ 32. Body: 4 line and it’s truncated if too long. Character limit ~ 140.|
+Lockscreen collapsed|Title is 1 line and it’s truncated if too long. Character limit ~ 32. Body is 4 line and it’s truncated if too long. Character limit ~ 175 without picture.|The small image preview is shown on the right side. Title: 1 line and it’s truncated if too long. Character limit ~ 32. Body: 4 line and it’s truncated if too long. Character limit ~ 140.|
+Floating collapsed|Title is 1 line and it’s truncated if too long. Character limit ~ 32. Body is 4 line and it’s truncated if too long. Character limit ~ 175 without picture.|The small image preview is shown on the right side. Title: 1 line and it’s truncated if too long. Character limit ~ 32. Body: 4 line and it’s truncated if too long. Character limit ~ 140.|
+Expanded|Title: 1 line and it’s truncated if too long. If the body is very long then it will be scrollable. Character limitations for title ~ 960 and for the body ~ 174 |The image is shown at the bottom. Title is 1 line and it’s truncated if too long. If the body is very long then the notification will be scrollable. The title can be ver long, up to ~1000 characters, the body can be ~256 characters long.|
+
+> `Note`
+>
+> Exceeding text in the expanded message is always cropped, not appearing.
 
 #### Setup
 
