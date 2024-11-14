@@ -108,7 +108,9 @@ Provides what is the actual `contactFieldId` set in the SDK.
 ```swift
 Emarsys.config.contactFieldId()
 ```
-#### hardwareId (Deprecated)
+#### hardwareId
+__`Deprecated`__ Please use clientId instead
+
 Provides what is the actual `clientId` used by the SDK. It is deprecated, please use the clientId instead.
 ###### Objective-C
 ```objectivec
