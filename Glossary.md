@@ -34,7 +34,7 @@ The following list contains the most frequently used expressions in Mobile Engag
 
  The Client Ids are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database.
 
- If the `setContact` call contains the `contact_field_value` key, Mobile Engage connects the Emarsys contacts to the devices. Also, if the `hardware_id` is known, the individual push tokens can be searched for at the __Users__ menu item on the __Apps__ tab of the __Mobile Engage__ interface.
+ If the `setContact` call contains the `contact_field_value` key, Mobile Engage connects the Emarsys contacts to the devices. Also, if the `clientId` is known, the individual push tokens can be searched for at the __Users__ menu item on the __Apps__ tab of the __Mobile Engage__ interface.
 
 #### Mobile Engage database
 This stores the app installs of Emarsys contacts. It consists of the Emarsys `contact_id`, the `application_id`, the `hardware_id` and the `push_token`.
