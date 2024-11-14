@@ -4,7 +4,7 @@
 - [Emarsys contact field/custom field](#emarsys-contact-fieldcustom-field)
 - [Emarsys contact ID](#emarsys-contact-id)
 - [Event](#event)
-- [Hardware ID](#hardware-id)
+- [Client Id](#client-id)
 - [Mobile Engage database](#mobile-engage-database)
 - [OS version](#os-version)
 - [Platform](#platform)
@@ -29,10 +29,10 @@ The following list contains the most frequently used expressions in Mobile Engag
 #### Event
  An event in Mobile Engage is a message, sent from the mobile app. It consists of information about the device, the app and a certain operation completed in the app.
 
-#### Hardware ID
- A unique string to identify the device. (IDFA/IDFV on iOS and ANDROID_ID on Android. We use IDFA as default, but when ad tracking is limited and IDFA is not available, we fall back on IDFV).
+#### Client Id
+ A unique string to identify the SDK instance. It is being generated at the first app start.
 
- The hardware IDs are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database.
+ The Client Ids are stored in the Mobile Engage database, which means that they are not available in any contact fields of the Emarsys database.
 
  If the `setContact` call contains the `contact_field_value` key, Mobile Engage connects the Emarsys contacts to the devices. Also, if the `hardware_id` is known, the individual push tokens can be searched for at the __Users__ menu item on the __Apps__ tab of the __Mobile Engage__ interface.
 
