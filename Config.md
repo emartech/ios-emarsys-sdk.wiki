@@ -108,8 +108,8 @@ Provides what is the actual `contactFieldId` set in the SDK.
 ```swift
 Emarsys.config.contactFieldId()
 ```
-#### hardwareId
-Provides what is the actual `hardwareId` used by the SDK.
+#### hardwareId (Deprecated)
+Provides what is the actual `clientId` used by the SDK. It is deprecated, please use the clientId instead.
 ###### Objective-C
 ```objectivec
 [Emarsys.config hardwareId];
@@ -117,6 +117,16 @@ Provides what is the actual `hardwareId` used by the SDK.
 ###### Swift
 ```swift
 Emarsys.config.hardwareId()
+```
+#### clientId
+Provides what is the actual `clientId` used by the SDK.
+###### Objective-C
+```objectivec
+[Emarsys.config clientId];
+```
+###### Swift
+```swift
+Emarsys.config.clientId()
 ```
 #### languageCode
 Provides what is the actual `language` of the application.
