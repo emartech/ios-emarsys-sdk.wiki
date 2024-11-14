@@ -14,8 +14,7 @@
     *   language - String
     *   timezone - String
     *   notificationSettings - Dictionary<String, Any>
-    *   hwid - String
-    *   applicationId - String
+    *   clientId - String
     *   channelSettings - Dictionary<String, Any>
 *   Events
     *   AppStart
