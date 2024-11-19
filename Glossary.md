@@ -33,6 +33,7 @@ The following list contains the most frequently used expressions in Mobile Engag
 
 We will be renaming the hardwareID parameter in our SDK to clientID.
 The hardwareID, to be renamed clientID, is an 8-character alphanumeric string generated when the SDK is first initialised.
+
 It does not identify individual users and is used only for SDK functionalities and session management.
 
 iOS:
