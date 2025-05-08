@@ -355,8 +355,6 @@ Emarsys.inApp.eventHandler = <eventHandler: EMSEventHandlerBlock>
 ```
 #### 3.2 Inline In-App
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
- 
-> `Note` The Inline In-App feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact your Client Success Manager @ Emarsys.
 
 ##### 3.2.1 Implementation
 There are three ways to implement the inline In-App. 
@@ -754,10 +752,6 @@ Emarsys.messageInbox.remove(<tag: String>, <messageId: String>) { error in
 }
 ```
 ### 8. Geofence
-
-### PILOT VERSION
- 
-> `Note` The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you need help with piloting, please contact your CSM @ Emarsys.
 
 Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region 
 (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action for example a push notification. 
