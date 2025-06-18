@@ -637,6 +637,7 @@ User centric inbox solution. Emarsys SDK provides a `Message` named model class 
 @property(nonatomic, strong) NSString *title;
 @property(nonatomic, strong) NSString *body;
 @property(nonatomic, strong, nullable) NSString *imageUrl;
+@property(nonatomic, strong, nullable) NSString *imageAltText;
 @property(nonatomic, strong) NSNumber *receivedAt;
 @property(nonatomic, strong, nullable) NSNumber *updatedAt;
 @property(nonatomic, strong, nullable) NSNumber *expiresAt;
