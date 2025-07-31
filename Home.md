@@ -29,6 +29,7 @@
         - [3.2.4 completionBlock](#324-completionBlock)
         - [3.2.5 closeBlock](#325-closeBlock)
     - [3.3 Dark mode](#33-dark-mode)
+    - [3.4 Testing In-App](#34-testing-in-app)
 - [4. Predict](#4-predict)
     - [4.1 Initialization](#41-initialization)
     - [4.2 trackCart](#42-trackcart)
@@ -423,6 +424,13 @@ inlineInApp.closeBlock = {
 #### 3.3 Dark mode
 
 The dark mode for overlay and inline inApp messages is working without additional setup.
+
+
+#### 3.4 Testing In-App
+
+To be able to test an In-App message from the Emarsys editor, you need to set up the Rich push notifications for your application using the `EmarsysNotificationCenterDelegate`. This is required because the test In-App message will arrive via push message to the device.  
+
+See documentation here: [Rich Notification](https://github.com/emartech/ios-emarsys-sdk/wiki/Rich-Push-Notifications) 
 
 ### 4. Predict
 
